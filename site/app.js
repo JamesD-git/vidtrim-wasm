@@ -86,27 +86,31 @@
       estimateBox.textContent = "Load a video or click 'Load 3s Sample Video' to preview bitrate & size estimates.";
       return;
     }
+    let msg = "";
     if (activeMode === "compress") {
       const mb = Math.max(1, parseFloat(targetMbInput ? targetMbInput.value : "10") || 10);
       const dur = Math.max(1, currentDuration || 3);
       const totalKbps = Math.floor((mb * 8192) / dur);
       const videoKbps = Math.max(120, totalKbps - 96);
-      estimateBox.textContent =
-        "Target: " + mb + " MB · Est. video bitrate: ~" + videoKbps + " kbps (96 kbps audio) over " + dur.toFixed(1) + "s";
+      msg = "Target: " + mb + " MB · Est. video bitrate: ~" + videoKbps + " kbps (96 kbps audio) over " + dur.toFixed(1) + "s";
     } else if (activeMode === "trim") {
       const s = parseFloat(trimStartInput ? trimStartInput.value : "0") || 0;
       const e = parseFloat(trimEndInput ? trimEndInput.value : String(currentDuration)) || currentDuration;
-      estimateBox.textContent = "Trim window: " + s.toFixed(1) + "s → " + e.toFixed(1) + "s (" + Math.max(0.1, e - s).toFixed(1) + "s clip)";
+      msg = "Trim window: " + s.toFixed(1) + "s → " + e.toFixed(1) + "s (" + Math.max(0.1, e - s).toFixed(1) + "s fast stream copy)";
     } else if (activeMode === "gif") {
       const fps = gifFpsInput ? gifFpsInput.value : "12";
       const w = gifWidthInput ? gifWidthInput.value : "480";
-      estimateBox.textContent = "GIF output: " + w + "px wide @ " + fps + " fps (palette-optimized in browser)";
+      msg = "GIF output: " + w + "px wide @ " + fps + " fps (palette-optimized in browser)";
     } else {
       const am = audioModeSelect ? audioModeSelect.value : "mute";
-      estimateBox.textContent = am === "mute"
+      msg = am === "mute"
         ? "Strip audio track without re-encoding video (instant stream copy)."
         : "Extract audio track locally to MP3.";
     }
+    if (currentFile.size > 200 * 1024 * 1024 && activeMode !== "trim") {
+      msg += " · Large file (" + formatBytes(currentFile.size) + "): full-file re-encoding in browser WASM is slow/memory-bound — we recommend Trim Clip (fast stream copy) first.";
+    }
+    estimateBox.textContent = msg;
   }
 
   function loadFile(file) {
@@ -121,7 +125,9 @@
     previewVideo.onloadedmetadata = function () {
       currentDuration = Number.isFinite(previewVideo.duration) && previewVideo.duration > 0 ? previewVideo.duration : 3;
       if (trimStartInput) trimStartInput.value = "0";
-      if (trimEndInput) trimEndInput.value = currentDuration.toFixed(1);
+      if (trimEndInput) {
+        trimEndInput.value = (currentDuration > 60 ? Math.min(currentDuration, 30) : currentDuration).toFixed(1);
+      }
       fileMeta.textContent = file.name + " · " + formatBytes(file.size) + " · " + currentDuration.toFixed(1) + "s";
       updateEstimate();
     };
@@ -233,14 +239,30 @@
     progressFill.style.width = "5%";
     statusText.textContent = "Initializing local WASM worker...";
 
+    let mounted = false;
+    let memfsInput = null;
+    let outName = "vidtrim-output.mp4";
+
     try {
       const ffmpeg = await ensureFFmpeg();
       const inputExt = (currentFile.name.split(".").pop() || "mp4").toLowerCase();
-      const inName = "input." + inputExt;
-      const bytes = new Uint8Array(await currentFile.arrayBuffer());
-      await ffmpeg.writeFile(inName, bytes);
+      let inPath = "";
 
-      let outName = "vidtrim-output.mp4";
+      try {
+        try { await ffmpeg.createDir("/input"); } catch (_) {}
+        await ffmpeg.mount("WORKERFS", { files: [currentFile] }, "/input");
+        mounted = true;
+        inPath = "/input/" + currentFile.name;
+      } catch (mountErr) {
+        if (currentFile.size >= 250 * 1024 * 1024) {
+          throw new Error("Large file (" + formatBytes(currentFile.size) + ") requires WORKERFS zero-copy mount, which failed: " + (mountErr && mountErr.message ? mountErr.message : String(mountErr)));
+        }
+        memfsInput = "input." + inputExt;
+        const bytes = new Uint8Array(await currentFile.arrayBuffer());
+        await ffmpeg.writeFile(memfsInput, bytes);
+        inPath = memfsInput;
+      }
+
       let outMime = "video/mp4";
       let args = [];
 
@@ -248,27 +270,27 @@
         const mb = Math.max(1, parseFloat(targetMbInput.value || "10") || 10);
         const dur = Math.max(1, currentDuration || 3);
         const videoKbps = Math.max(120, Math.floor((mb * 8192) / dur) - 96);
-        args = ["-i", inName, "-c:v", "libx264", "-b:v", videoKbps + "k", "-preset", "veryfast", "-c:a", "aac", "-b:a", "96k", outName];
+        args = ["-i", inPath, "-c:v", "libx264", "-b:v", videoKbps + "k", "-preset", "veryfast", "-c:a", "aac", "-b:a", "96k", outName];
       } else if (activeMode === "trim") {
         const s = Math.max(0, parseFloat(trimStartInput.value || "0") || 0);
         const e = Math.max(s + 0.2, parseFloat(trimEndInput.value || String(currentDuration)) || currentDuration);
-        args = ["-ss", String(s), "-to", String(e), "-i", inName, "-c:v", "libx264", "-preset", "veryfast", "-c:a", "aac", outName];
+        args = ["-ss", String(s), "-to", String(e), "-i", inPath, "-c", "copy", "-avoid_negative_ts", "make_zero", outName];
       } else if (activeMode === "gif") {
         outName = "vidtrim-output.gif";
         outMime = "image/gif";
         const fps = gifFpsInput.value || "12";
         const width = gifWidthInput.value || "480";
-        args = ["-i", inName, "-vf", "fps=" + fps + ",scale=" + width + ":-1:flags=lanczos", outName];
+        args = ["-i", inPath, "-vf", "fps=" + fps + ",scale=" + width + ":-1:flags=lanczos", outName];
       } else {
         const am = audioModeSelect.value || "mute";
         if (am === "mute") {
           outName = "vidtrim-muted." + inputExt;
           outMime = currentFile.type || "video/mp4";
-          args = ["-i", inName, "-an", "-c:v", "copy", outName];
+          args = ["-i", inPath, "-an", "-c:v", "copy", outName];
         } else {
           outName = "vidtrim-audio.mp3";
           outMime = "audio/mpeg";
-          args = ["-i", inName, "-vn", "-acodec", "libmp3lame", "-q:a", "2", outName];
+          args = ["-i", inPath, "-vn", "-acodec", "libmp3lame", "-q:a", "2", outName];
         }
       }
 
@@ -289,6 +311,11 @@
     } catch (err) {
       statusText.textContent = "Error: " + (err && err.message ? err.message : String(err));
     } finally {
+      if (ffmpegInstance) {
+        if (mounted) { try { await ffmpegInstance.unmount("/input"); } catch (_) {} }
+        if (memfsInput) { try { await ffmpegInstance.deleteFile(memfsInput); } catch (_) {} }
+        try { await ffmpegInstance.deleteFile(outName); } catch (_) {}
+      }
       runBtn.disabled = false;
     }
   }
