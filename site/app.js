@@ -5,9 +5,14 @@
   // Owner sets live Stripe/MoR Payment Link here after Mandatory Human Checkpoint #1.
   const PRO_CHECKOUT_URL = "";
 
-  const FFMPEG_UMD_URL = "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js";
-  const CORE_JS_URL = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js";
-  const CORE_WASM_URL = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm";
+  const APP_BASE_URL = (document.currentScript && document.currentScript.src)
+    ? new URL("./", document.currentScript.src).href
+    : new URL("./", window.location.href).href;
+
+  const FFMPEG_UMD_URL = new URL("vendor/ffmpeg/ffmpeg.js", APP_BASE_URL).href;
+  const FFMPEG_WORKER_URL = new URL("vendor/ffmpeg/814.ffmpeg.js", APP_BASE_URL).href;
+  const CORE_JS_URL = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm/ffmpeg-core.js";
+  const CORE_WASM_URL = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm/ffmpeg-core.wasm";
 
   const root = document.getElementById("vidtrim-app");
   if (!root) return;
@@ -212,7 +217,7 @@
       });
       const coreURL = await toBlobUrl(CORE_JS_URL, "text/javascript");
       const wasmURL = await toBlobUrl(CORE_WASM_URL, "application/wasm");
-      await ffmpeg.load({ coreURL, wasmURL });
+      await ffmpeg.load({ classWorkerURL: FFMPEG_WORKER_URL, coreURL, wasmURL });
       ffmpegInstance = ffmpeg;
       return ffmpeg;
     } finally {
