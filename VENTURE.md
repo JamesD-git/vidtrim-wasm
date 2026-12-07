@@ -30,7 +30,7 @@
 ## 3. Zero-COGS Architecture & Payment Rail
 
 - **Hosting & Compute Stack:** Static/edge hosting + 100% client-side `FFmpeg.wasm` execution on user CPU — `$0` upfront, `$0` COGS (~90–96% gross margin after MoR fees).
-- **Payment Rail (MoR / Processor):** `Pending Owner Setup (Stripe Managed Payments / MoR — $0/mo fixed)`
+- **Payment Rail (MoR / Processor):** `Stripe Payment Link (shared from AutoBidness A / ClipLocal: https://buy.stripe.com/8x25kC5YHemrgNLfIA9Zm1F — $0/mo fixed)`
 - **Estimated Fee Structure:** `~6.4% + $0.30 per transaction (estimated)`
 
 ---
@@ -62,3 +62,5 @@
 | :---: | :--- | :--- | :--- |
 | `2026-12-07` | `Coordinator` | Banked `VidTrim WASM` in `AutoBidness C` (`VENTURE.md` & `LEDGER.md` initialized from charter templates) | Resume Stage 0 → Stage 1 when owner unpauses `AutoBidness C` |
 | `2026-12-07` | `Builder` | Owner activated `VidTrim WASM` for Stage 1 buildout & GitHub Pages upload | Build Pure-SEO MVP in `site/`, verify locally, push to `JamesD-git/vidtrim-wasm` |
+| `2026-12-07` | `Builder` | Built `site/` (5 SEO tool pages, `privacy/`, `terms/`, `sitemap.xml`, `robots.txt`), verified locally in Node & browser, pushed to `https://github.com/JamesD-git/vidtrim-wasm` & enabled GitHub Pages (`https://jamesd-git.github.io/vidtrim-wasm/`) | **Human Checkpoint #1:** Owner to add live Stripe/MoR Payment Link to `PRO_CHECKOUT_URL` in `site/app.js` and sign off on Public Launch |
+| `2026-12-07` | `Owner + Builder` | Wired owner-approved `$15` Stripe Payment Link from AutoBidness A (`ClipLocal`) into `PRO_CHECKOUT_URL` in `site/app.js` and pushed to GitHub Pages | Monitor Day 14–30 Technical SEO gate & log first settled `$1.00+` payment in `LEDGER.md` |

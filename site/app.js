@@ -2,8 +2,8 @@
 (function () {
   "use strict";
 
-  // Owner sets live Stripe/MoR Payment Link here after Mandatory Human Checkpoint #1.
-  const PRO_CHECKOUT_URL = "";
+  // Owner-approved Stripe Payment Link (shared from AutoBidness A / ClipLocal).
+  const PRO_CHECKOUT_URL = "https://buy.stripe.com/8x25kC5YHemrgNLfIA9Zm1F";
 
   const APP_BASE_URL = (document.currentScript && document.currentScript.src)
     ? new URL("./", document.currentScript.src).href
