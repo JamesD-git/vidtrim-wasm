@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 Autonomous Business Ideas — Charter-Compliant Venture Portfolio</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-elevated: #111827;
+    --surface: #162033;
+    --surface-hover: #1e293b;
+    --border: #26354d;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --cyan: #06b6d4;
+    --cyan-soft: rgba(6, 182, 212, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --violet: #8b5cf6;
+    --violet-soft: rgba(139, 92, 246, 0.14);
+    --rose: #f43f5e;
+    --rose-soft: rgba(244, 63, 94, 0.14);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Progress Bar */
+  .progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(38, 53, 77, 0.45);
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 6.25%;
+    background: linear-gradient(90deg, var(--emerald), var(--cyan));
+    transition: width 0.2s ease;
+  }
+
+  /* Stage & 16:9 Slide Container */
+  .deck-stage {
+    width: 100vw;
+    height: calc(100vh - 52px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 24px;
+    position: relative;
+    overflow-y: auto;
+  }
+
+  .slide {
+    display: none;
+    width: min(100%, calc((100vh - 88px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(155deg, #11192c 0%, #0d1424 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 44px 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow-y: auto;
+  }
+
+  .slide.active { display: flex; }
+
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Header & Footer */
+  .slide-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.12;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(20px, 2.1vw, 28px);
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .subtitle {
+    font-size: clamp(13px, 1.25vw, 17px);
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 8px;
+    max-width: 78ch;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: var(--mono);
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(16,185,129,0.28); }
+  .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(6,182,212,0.28); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(245,158,11,0.28); }
+  .badge-violet { background: var(--violet-soft); color: var(--violet); border-color: rgba(139,92,246,0.28); }
+
+  .slide-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dim);
+    border-top: 1px solid rgba(38, 53, 77, 0.7);
+    padding-top: 10px;
+    margin-top: 12px;
+    font-family: var(--mono);
+  }
+
+  /* Cover Slide */
+  .cover-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .kpi-val {
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 750;
+    color: var(--emerald);
+    font-family: var(--mono);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Summary Table (Slide 2) */
+  .summary-wrap {
+    flex: 1;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  table.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(10.5px, 0.92vw, 12.2px);
+  }
+
+  table.summary-table th {
+    text-align: left;
+    padding: 6px 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.summary-table td {
+    padding: 5.5px 8px;
+    border-bottom: 1px solid rgba(38, 53, 77, 0.5);
+    vertical-align: middle;
+  }
+
+  tr.cluster-row td {
+    background: rgba(16, 185, 129, 0.07);
+    color: var(--emerald);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+  }
+
+  tr.idea-row {
+    cursor: pointer;
+    transition: background 0.14s ease, box-shadow 0.14s ease;
+  }
+
+  tr.idea-row:hover {
+    background: var(--surface-hover);
+    box-shadow: inset 2px 0 0 var(--emerald);
+  }
+
+  tr.idea-row:hover .idea-name::after {
+    content: " →";
+    color: var(--emerald);
+  }
+
+  tr.idea-row td:first-child {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--cyan);
+    width: 30px;
+  }
+
+  .idea-name { font-weight: 700; color: var(--text); }
+  .idea-pitch { color: var(--text-muted); }
+  .seo-q { font-family: var(--mono); font-size: 10.5px; color: #cbd5e1; }
+  .fit-score { font-family: var(--mono); font-weight: 700; color: var(--emerald); text-align: right; }
+
+  /* Charter Guardrails (Slide 3) */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    flex: 1;
+    align-content: center;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    flex: 1;
+    align-content: center;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 12px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  .card p, .card li {
+    font-size: clamp(11.5px, 1.02vw, 13.5px);
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .card ul {
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .card strong { color: var(--text); }
+
+  /* Deep-Dive Idea Slide Layout (Slides 4-15) */
+  .idea-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-rows: auto auto;
+    gap: 14px;
+    align-content: stretch;
+  }
+
+  .idea-grid .card {
+    padding: 14px 17px;
+  }
+
+  .span-2-col {
+    grid-column: 1 / -1;
+  }
+
+  .query-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .query-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    color: #e2e8f0;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Bottom Control Bar */
+  .controls-bar {
+    height: 52px;
+    background: #080d19;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-size: 13px;
+  }
+
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--sans);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: var(--cyan);
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn-accent {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+
+  .slide-counter {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    min-width: 68px;
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hint {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+
+  /* Overview Grid Modal */
+  .overview-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 11, 20, 0.94);
+    z-index: 100;
+    padding: 28px 36px;
+    overflow-y: auto;
+  }
+
+  .overview-modal.open { display: block; }
+
+  .overview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .overview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+
+  .overview-card:hover {
+    border-color: var(--emerald);
+    transform: translateY(-2px);
+  }
+
+  .overview-card.current {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 1px var(--cyan);
+  }
+
+  .overview-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--emerald);
+    margin-bottom: 4px;
+  }
+
+  .overview-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .overview-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Responsive Pane & Mobile Breakpoints */
+  @media (max-width: 1119px), (max-height: 679px) {
+    .deck-stage {
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: 12px 14px;
+    }
+    .slide {
+      width: 100%;
+      aspect-ratio: auto;
+      min-height: 100%;
+      height: auto;
+      padding: 20px 20px 18px;
+      overflow: visible;
+    }
+    .slide-header {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .hint { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    .kpi-strip {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .grid-2, .grid-3, .idea-grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .col-seo, .col-mvp { display: none; }
+  }
+
+  @media (max-width: 760px) {
+    .controls-bar {
+      padding: 0 12px;
+    }
+    .controls-group {
+      gap: 6px;
+    }
+    .btn {
+      padding: 5px 9px;
+      font-size: 11.5px;
+    }
+    .slide-counter {
+      min-width: 48px;
+      font-size: 11px;
+    }
+  }
+
+  /* Print / PDF Export */
+  @media print {
+    @page { size: landscape; margin: 0.25in; }
+    html, body {
+      height: auto;
+      overflow: visible;
+      background: #0b1120 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .progress-track, .controls-bar, .overview-modal { display: none !important; }
+    .deck-stage {
+      display: block;
+      height: auto;
+      padding: 0;
+    }
+    .slide {
+      display: flex !important;
+      width: 100%;
+      height: auto;
+      page-break-after: always;
+      break-after: page;
+      margin-bottom: 16px;
+      box-shadow: none;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+
+<main class="deck-stage" id="deckStage">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide active" data-title="Cover: Charter-Compliant Venture Portfolio">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Auto-Business Charter Portfolio</div>
+        <h1>12 Autonomous Business Ideas</h1>
+        <p class="subtitle">
+          A curated portfolio of online micro-ventures engineered to pass every immutable guardrail in
+          <code>auto-business-charter</code>: zero upfront capital, zero server COGS, pure-SEO pre-validation,
+          99%/1% profit split, and <code>&gt;= 3%</code> MoM compounding.
+        </p>
+      </div>
+      <span class="badge badge-emerald">16 Slides · Stage 0 Selection</span>
+    </div>
+
+    <div class="cover-body">
+      <div class="pill-row">
+        <span class="badge badge-cyan">Cluster A: Client-Side WASM Utilities (#1–#3)</span>
+        <span class="badge badge-emerald">Cluster B: Freelancer &amp; B2B Kits (#4–#6)</span>
+        <span class="badge badge-violet">Cluster C: Developer Micro-Tools &amp; BYOK (#7–#9)</span>
+        <span class="badge badge-amber">Cluster D: Publishing &amp; Founder Kits (#10–#12)</span>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-val">$0.00</div>
+          <div class="kpi-label">Upfront Capital Required</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">~90–96%</div>
+          <div class="kpi-label">Target Gross Margin ($0 COGS)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">Pure SEO</div>
+          <div class="kpi-label">Pre-Validation Distribution Only</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">Day 90</div>
+          <div class="kpi-label">Validation Gate ($1.00+ Settled)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Press → or Space to advance · Press S for 1-Page Summary · Click any row on Slide 2 to jump</span>
+      <span>Slide 1 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: 1-PAGE EXECUTIVE SUMMARY -->
+  <section class="slide" data-title="1-Page Executive Summary (All 12 Ideas)">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">1-Page Executive Summary · Click Any Row to Inspect</div>
+        <h2>All 12 Charter-Compliant Venture Candidates</h2>
+      </div>
+      <span class="badge badge-cyan">Interactive Index</span>
+    </div>
+
+    <div class="summary-wrap">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name &amp; Pitch</th>
+            <th class="col-seo">Primary Pure-SEO Wedge</th>
+            <th>Monetization</th>
+            <th class="col-mvp">MVP</th>
+            <th style="text-align:right">Fit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="cluster-row"><td colspan="6">Cluster A — Client-Side WASM Utilities (Zero-Upload Privacy Moat)</td></tr>
+          <tr class="idea-row" data-jump="4">
+            <td>01</td>
+            <td><span class="idea-name">RedactionKit</span> <span class="idea-pitch">— Browser-only PDF &amp; screenshot PII redactor</span></td>
+            <td class="seo-q col-seo">"redact pdf without uploading"</td>
+            <td>Free 2pp → $19 or $9/mo Pro</td>
+            <td class="col-mvp">Med</td>
+            <td class="fit-score">9.5</td>
+          </tr>
+          <tr class="idea-row" data-jump="5">
+            <td>02</td>
+            <td><span class="idea-name">CleanCSV Studio</span> <span class="idea-pitch">— Local-first giant CSV cleaner &amp; validator</span></td>
+            <td class="seo-q col-seo">"clean large csv online"</td>
+            <td>Free 10k rows → $24 / $49 team</td>
+            <td class="col-mvp">Med</td>
+            <td class="fit-score">9.0</td>
+          </tr>
+          <tr class="idea-row" data-jump="6">
+            <td>03</td>
+            <td><span class="idea-name">VidTrim WASM</span> <span class="idea-pitch">— Zero-upload browser video &amp; audio repurposer</span></td>
+            <td class="seo-q col-seo">"compress video to 10mb"</td>
+            <td>Free 720p → $15 one-time Pro</td>
+            <td class="col-mvp">Med</td>
+            <td class="fit-score">8.5</td>
+          </tr>
+
+          <tr class="cluster-row"><td colspan="6">Cluster B — Freelancer &amp; B2B Document Kits (High Intent, Instant Delivery)</td></tr>
+          <tr class="idea-row" data-jump="7">
+            <td>04</td>
+            <td><span class="idea-name">ScopeGuard</span> <span class="idea-pitch">— Interactive SOW, change-order &amp; milestone builder</span></td>
+            <td class="seo-q col-seo">"freelance sow template"</td>
+            <td>Free preview → $29 Pack</td>
+            <td class="col-mvp">Low</td>
+            <td class="fit-score">9.0</td>
+          </tr>
+          <tr class="idea-row" data-jump="8">
+            <td>05</td>
+            <td><span class="idea-name">InvoiceSpec</span> <span class="idea-pitch">— Cross-border multi-currency &amp; tax invoice suite</span></td>
+            <td class="seo-q col-seo">"eu vat reverse charge invoice"</td>
+            <td>Free 1 inv → $19 or $7/mo</td>
+            <td class="col-mvp">Low</td>
+            <td class="fit-score">8.5</td>
+          </tr>
+          <tr class="idea-row" data-jump="9">
+            <td>06</td>
+            <td><span class="idea-name">PolicyForge</span> <span class="idea-pitch">— App Store, SaaS &amp; Chrome Extension legal kit</span></td>
+            <td class="seo-q col-seo">"chrome extension privacy policy"</td>
+            <td>Free basic → $29 Launch Kit</td>
+            <td class="col-mvp">Low</td>
+            <td class="fit-score">9.0</td>
+          </tr>
+
+          <tr class="cluster-row"><td colspan="6">Cluster C — Developer Micro-Tools &amp; BYOK (Programmatic SEO + High LTV)</td></tr>
+          <tr class="idea-row" data-jump="10">
+            <td>07</td>
+            <td><span class="idea-name">CronLens</span> <span class="idea-pitch">— Visual Cron, GitHub Actions &amp; EventBridge debugger</span></td>
+            <td class="seo-q col-seo">"every 15 minutes cron"</td>
+            <td>Free debug → $19 / $39 team</td>
+            <td class="col-mvp">Low</td>
+            <td class="fit-score">9.0</td>
+          </tr>
+          <tr class="idea-row" data-jump="11">
+            <td>08</td>
+            <td><span class="idea-name">SchemaCraft</span> <span class="idea-pitch">— Client-side JSON/SQL/TS/Zod/Prisma converter</span></td>
+            <td class="seo-q col-seo">"json to zod schema"</td>
+            <td>Free 1 table → $24 Dev License</td>
+            <td class="col-mvp">Low-Med</td>
+            <td class="fit-score">9.5</td>
+          </tr>
+          <tr class="idea-row" data-jump="12">
+            <td>09</td>
+            <td><span class="idea-name">PromptDiff</span> <span class="idea-pitch">— Local-first BYOK LLM prompt regression &amp; cost bench</span></td>
+            <td class="seo-q col-seo">"llm prompt diff tool"</td>
+            <td>Free 10 rows → $29 one-time</td>
+            <td class="col-mvp">Med</td>
+            <td class="fit-score">8.5</td>
+          </tr>
+
+          <tr class="cluster-row"><td colspan="6">Cluster D — Publishing &amp; Founder Kits (Niche Authority + High Conversion)</td></tr>
+          <tr class="idea-row" data-jump="13">
+            <td>10</td>
+            <td><span class="idea-name">PrintReady</span> <span class="idea-pitch">— KDP / IngramSpark spine, bleed &amp; DPI preflight</span></td>
+            <td class="seo-q col-seo">"kdp spine width calculator"</td>
+            <td>Free calc → $19 Author Pass</td>
+            <td class="col-mvp">Low-Med</td>
+            <td class="fit-score">9.0</td>
+          </tr>
+          <tr class="idea-row" data-jump="14">
+            <td>11</td>
+            <td><span class="idea-name">UnitEcon</span> <span class="idea-pitch">— Interactive SaaS, e-comm &amp; runway modeler</span></td>
+            <td class="seo-q col-seo">"saas unit economics calculator"</td>
+            <td>Free live → $29 Founder Pack</td>
+            <td class="col-mvp">Low</td>
+            <td class="fit-score">8.5</td>
+          </tr>
+          <tr class="idea-row" data-jump="15">
+            <td>12</td>
+            <td><span class="idea-name">StoreShot</span> <span class="idea-pitch">— App Store, Play Store &amp; CWS screenshot studio</span></td>
+            <td class="seo-q col-seo">"app store screenshot sizes"</td>
+            <td>Free 1 export → $19 Pro ZIP</td>
+            <td class="col-mvp">Low</td>
+            <td class="fit-score">9.5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide-footer">
+      <span>Click any row to open its deep-dive slide · Press G for visual slide grid</span>
+      <span>Slide 2 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CHARTER GUARDRAILS -->
+  <section class="slide" data-title="Charter Guardrails & Selection Criteria">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Operating Rules · auto-business-charter</div>
+        <h2>Why These 12 Ideas Pass Every Charter Gate</h2>
+      </div>
+      <span class="badge badge-emerald">Immutable Defaults</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">1. Financial &amp; Cost Architecture</div>
+        <ul>
+          <li><strong>$0.00 Upfront Budget:</strong> Zero personal capital or pre-revenue fixed server burn.</li>
+          <li><strong>$0 COGS Default:</strong> Static/edge hosting + client-side WASM/Canvas/IndexedDB or BYOK API calls → <strong>90–96% gross margin</strong> after MoR fees.</li>
+          <li><strong>99% / 1% Split:</strong> 99% Reinvestment Reserve / 1% Owner Dividend Pool on net distributable profit.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Pure-SEO Pre-Validation Rule</div>
+        <ul>
+          <li><strong>Zero Paid Ads / Cold Outreach / Social Posts</strong> until Stage 2 (first $1.00+ settled).</li>
+          <li>Every idea pairs a <strong>free, indexable utility</strong> with high-intent search queries, clean metadata, structured data, and <code>sitemap.xml</code>.</li>
+          <li><strong>Original IP Only:</strong> Built from scratch; zero cloned assets or trademarks.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3. Time-Boxed Review Gates</div>
+        <ul>
+          <li><strong>Day 14–30 (Technical SEO):</strong> Audit indexing, crawlability, sitemaps, Core Web Vitals.</li>
+          <li><strong>Day 45–60 (Search Signal):</strong> Evaluate organic impressions/clicks; pivot keywords if near-zero.</li>
+          <li><strong>Day 90 (Validation):</strong> First settled dollar or escalate Pivot-or-Sunset; <strong>&gt;= 3% MoM</strong> growth in Stage 3.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">4. Mandatory Human Checkpoints</div>
+        <ul>
+          <li><strong>Autonomous Zone:</strong> Market/SEO research, coding, local tests, static prerendering, drafting copy.</li>
+          <li><strong>Always Escalate &amp; Wait:</strong> Payment/MoR/KYC setup, any real-money spend or payout, first public launch &amp; legal disclosures, social comms, and kill/pivot decisions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>All 12 ventures are Stage 0 ready — awaiting your selection to bootstrap VENTURE.md &amp; LEDGER.md</span>
+      <span>Slide 3 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: IDEA #1 -->
+  <section class="slide" data-title="#01 RedactionKit — Browser PDF PII Redactor">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster A · Client-Side WASM Utility · Idea #01</div>
+        <h2>RedactionKit — Browser-Only PDF &amp; Screenshot PII Redactor</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-cyan">Fit: 9.5 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          True-flatten PDF and screenshot redaction running <strong>100% locally in the browser</strong> via
+          <code>pdf-lib</code> + Canvas rasterization + client-side regex/OCR patterns. Files never leave the user's device,
+          turning privacy into both a technical moat and a $0 server-cost architecture.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~94%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Redact 1–2 pages with manual box selection (no account needed).</li>
+          <li><strong>Pro ($19 one-time or $9/mo):</strong> Unlimited batch PDFs, one-click SSN/IBAN/email/phone regex presets (HIPAA/GDPR), and local JSON redaction audit log.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">redact pdf without uploading</span>
+          <span class="query-chip">remove ssn from pdf free</span>
+          <span class="query-chip">offline pdf redaction tool</span>
+          <span class="query-chip">blur sensitive info screenshot</span>
+        </div>
+        <p style="margin-top:6px;">Programmatic guides for HR, legal, medical, and mortgage PDF redaction compliance.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Add industry preset packs (legal discovery, tax forms, HR onboarding) targeting long-tail queries.</li>
+          <li><strong>Key Risk:</strong> Users mistaking visual overlay for true redaction. <em>Mitigation:</em> Rasterize/flatten pages on export so underlying text streams are permanently stripped.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster A · Privacy-First WASM Utility · MVP Effort: Medium</span>
+      <span>Slide 4 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: IDEA #2 -->
+  <section class="slide" data-title="#02 CleanCSV Studio — Local Giant CSV Cleaner">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster A · Client-Side WASM Utility · Idea #02</div>
+        <h2>CleanCSV Studio — Local-First Giant CSV Cleaner &amp; Validator</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-cyan">Fit: 9.0 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Opens 100MB–1GB+ CSV/TSV files directly in browser memory using <strong>DuckDB-WASM / Web Workers</strong>
+          with zero upload latency. Offers instant deduplication, UTF-8/encoding repair, whitespace/date normalization,
+          and column schema validation.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Inspect, clean, and export files up to 10,000 rows.</li>
+          <li><strong>Pro ($24 personal / $49 team):</strong> Unlimited row counts, multi-file joins/merges, and exportable/reusable JSON cleaning recipes.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">clean large csv online</span>
+          <span class="query-chip">remove duplicate rows csv</span>
+          <span class="query-chip">fix csv encoding utf8</span>
+          <span class="query-chip">split giant csv without excel</span>
+        </div>
+        <p style="margin-top:6px;">Dedicated landing pages for Shopify, HubSpot, Stripe, and Salesforce CSV import errors.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Expand pre-built CRM/ERP schema templates (QuickBooks, Airtable, NetSuite).</li>
+          <li><strong>Key Risk:</strong> Browser tab OOM on huge files. <em>Mitigation:</em> Stream-chunked Web Worker processing + clear memory ceiling indicator.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster A · Privacy-First WASM Utility · MVP Effort: Medium</span>
+      <span>Slide 5 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: IDEA #3 -->
+  <section class="slide" data-title="#03 VidTrim WASM — Zero-Upload Video Repurposer">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster A · Client-Side WASM Utility · Idea #03</div>
+        <h2>VidTrim WASM — Zero-Upload Browser Video &amp; Audio Repurposer</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-cyan">Fit: 8.5 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Powered by <strong>FFmpeg.wasm</strong> running on the user's CPU. Trims, crops, strips audio, converts MP4/WebM/GIF,
+          and compresses videos to <strong>exact target file sizes</strong> (e.g., 8MB Discord, 10MB GitHub, 25MB Email) without
+          cloud transcoding bills.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Single-file trim/compress up to 720p, standard presets.</li>
+          <li><strong>Pro ($15 one-time):</strong> 4K/60fps support, batch queue, exact-MB two-pass bitrate targeting, and custom GIF palette presets.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">compress video to 10mb</span>
+          <span class="query-chip">trim mp4 in browser no upload</span>
+          <span class="query-chip">convert screen recording to gif</span>
+          <span class="query-chip">remove audio from video offline</span>
+        </div>
+        <p style="margin-top:6px;">Target platform-specific size limits (Slack, Discord, GitHub PRs, Jira, Notion).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Add new platform preset pages as limits/formats evolve.</li>
+          <li><strong>Key Risk:</strong> SharedArrayBuffer COOP/COEP header requirements. <em>Mitigation:</em> Static edge headers configured cleanly + single-thread fallback.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster A · Privacy-First WASM Utility · MVP Effort: Medium</span>
+      <span>Slide 6 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: IDEA #4 -->
+  <section class="slide" data-title="#04 ScopeGuard — Freelance SOW & Change-Order Builder">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster B · Freelancer &amp; B2B Document Kit · Idea #04</div>
+        <h2>ScopeGuard — Interactive SOW, Change-Order &amp; Milestone Builder</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-emerald">Fit: 9.0 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Static guided studio that builds crisp, client-ready Statements of Work, milestone payment schedules,
+          and out-of-scope Change Orders. Stores drafts in <code>localStorage</code>/JSON and exports clean
+          <strong>PDF &amp; DOCX</strong> directly in the browser.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Interactive SOW builder with live preview &amp; watermarked sample export.</li>
+          <li><strong>Freelancer Pack ($29 one-time):</strong> 25+ niche SOW templates (dev, design, SEO, video), custom logo/branding, and anti-scope-creep clause library.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">freelance sow template</span>
+          <span class="query-chip">web design scope of work generator</span>
+          <span class="query-chip">client change order form</span>
+          <span class="query-chip">retainer agreement builder</span>
+        </div>
+        <p style="margin-top:6px;">Role-specific SOW pages (Webflow, Shopify, Fractional CFO, Video Editor, Consultant).</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Publish 2–3 new niche SOW/proposal packs monthly based on search impressions.</li>
+          <li><strong>Key Risk:</strong> Users expecting e-signature hosting. <em>Mitigation:</em> Position explicitly as fast, private PDF/DOCX prep compatible with any signer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster B · Freelancer &amp; B2B Document Kit · MVP Effort: Low</span>
+      <span>Slide 7 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: IDEA #5 -->
+  <section class="slide" data-title="#05 InvoiceSpec — Cross-Border Tax Invoice Suite">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster B · Freelancer &amp; B2B Document Kit · Idea #05</div>
+        <h2>InvoiceSpec — Cross-Border Multi-Currency &amp; Tax Invoice Suite</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-emerald">Fit: 8.5 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Local-first billing studio built for international contractors and agencies. Handles multi-currency formatting,
+          <strong>EU VAT Reverse Charge</strong>, UK/AU GST, W-8BEN/contractor tax notes, and IBAN/SWIFT/Wise payment blocks
+          with <code>IndexedDB</code> persistence.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Generate &amp; download single standard PDF invoices.</li>
+          <li><strong>Pro ($19 one-time or $7/mo):</strong> White-label branding, saved client/item presets, recurring template cloning, and encrypted JSON backup/restore.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">eu vat reverse charge invoice template</span>
+          <span class="query-chip">us contractor international invoice</span>
+          <span class="query-chip">gst compliant invoice generator</span>
+          <span class="query-chip">multi currency invoice pdf</span>
+        </div>
+        <p style="margin-top:6px;">Country-pair guides (e.g., "UK freelancer invoicing US client", "EU B2B reverse charge").</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Add country-specific tax compliance presets and E-invoicing metadata exports.</li>
+          <li><strong>Key Risk:</strong> Crowded generic invoice market. <em>Mitigation:</em> Laser-focus on cross-border tax edge cases where generic tools fail.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster B · Freelancer &amp; B2B Document Kit · MVP Effort: Low</span>
+      <span>Slide 8 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: IDEA #6 -->
+  <section class="slide" data-title="#06 PolicyForge — App Store & SaaS Legal Kit">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster B · Freelancer &amp; B2B Document Kit · Idea #06</div>
+        <h2>PolicyForge — App Store, SaaS &amp; Chrome Extension Legal Kit</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-emerald">Fit: 9.0 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Static guided questionnaire tailored to indie devs shipping to <strong>Apple App Store, Google Play, Chrome Web Store,
+          or Stripe SaaS</strong>. Outputs clean HTML, Markdown, and copy-pasteable store privacy nutrition-label checklists
+          completely client-side.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Basic single-app Privacy Policy in plain text/HTML.</li>
+          <li><strong>Launch Kit ($29 one-time):</strong> Complete bundle (Privacy Policy, Terms of Service, Refund/Cookie Policy, GDPR/CCPA clauses, &amp; store review checklist).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">chrome extension privacy policy generator</span>
+          <span class="query-chip">ios app store privacy policy url</span>
+          <span class="query-chip">saas terms of service template</span>
+          <span class="query-chip">google play data safety policy</span>
+        </div>
+        <p style="margin-top:6px;">High-urgency queries right before store submission when devs want a fast, clean solution.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Add platform-specific kits (Shopify App Store, Slack Marketplace, WordPress Plugins).</li>
+          <li><strong>Key Risk:</strong> Giving legal advice. <em>Mitigation:</em> Prominent "template/informational tool, not legal counsel" disclaimer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster B · Freelancer &amp; B2B Document Kit · MVP Effort: Low</span>
+      <span>Slide 9 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: IDEA #7 -->
+  <section class="slide" data-title="#07 CronLens — Visual Cron & Schedule Debugger">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster C · Developer Micro-Tool · Idea #07</div>
+        <h2>CronLens — Visual Cron, GitHub Actions &amp; EventBridge Debugger</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-violet">Fit: 9.0 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Pure client-side schedule parser and simulator supporting <strong>standard UNIX Cron, GitHub Actions, AWS EventBridge,
+          Kubernetes CronJob, and systemd timers</strong>. Visualizes next 50 runs across timezones and highlights
+          <strong>Daylight Saving Time (DST)</strong> skip/double-run traps.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Interactive expression debugger, plain-English translator, and timezone preview.</li>
+          <li><strong>Pro ($19 one-time / $39 team):</strong> Multi-job overlap &amp; stampede conflict analyzer, YAML/Terraform export, and offline CLI validator.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">every 15 minutes cron expression</span>
+          <span class="query-chip">github actions cron timezone</span>
+          <span class="query-chip">aws eventbridge cron syntax</span>
+          <span class="query-chip">cron daylight saving time bug</span>
+        </div>
+        <p style="margin-top:6px;">Massive programmatic SEO: 500+ static pages for every common schedule pattern.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Expand programmatic schedule pages + add Airflow/Temporal/Cloudflare Workers triggers.</li>
+          <li><strong>Key Risk:</strong> Free cron translators exist. <em>Mitigation:</em> Win on DST simulation, multi-platform syntax, and job-overlap analysis.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster C · Developer Micro-Tool · MVP Effort: Low</span>
+      <span>Slide 10 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: IDEA #8 -->
+  <section class="slide" data-title="#08 SchemaCraft — Multi-Format Schema Converter">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster C · Developer Micro-Tool · Idea #08</div>
+        <h2>SchemaCraft — Client-Side JSON / SQL / TS / Zod / Prisma Converter</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-violet">Fit: 9.5 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Deterministic AST-based converter running 100% in the browser. Paste JSON, SQL DDL, TypeScript, Zod, Prisma,
+          Pydantic, or Go structs and instantly convert between any pair—plus optional <strong>BYOK</strong> realistic mock-data
+          seeding.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Single-table/object conversion with copyable output.</li>
+          <li><strong>Dev License ($24 lifetime):</strong> Multi-table ER relationship graph, schema diff/migration generator, bulk ZIP export, and local CLI.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">json to zod schema</span>
+          <span class="query-chip">sql to prisma schema converter</span>
+          <span class="query-chip">typescript interface to pydantic</span>
+          <span class="query-chip">postgres ddl to typescript</span>
+        </div>
+        <p style="margin-top:6px;">Combinatorial SEO matrix: N×(N−1) dedicated converter pages with zero duplicate thin content.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Add Drizzle, Valibot, GraphQL, OpenAPI 3.1, and Rust Serde targets.</li>
+          <li><strong>Key Risk:</strong> Edge-case syntax errors. <em>Mitigation:</em> Strict parser unit tests + clear inline AST warnings.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster C · Developer Micro-Tool · MVP Effort: Low–Medium</span>
+      <span>Slide 11 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: IDEA #9 -->
+  <section class="slide" data-title="#09 PromptDiff — BYOK LLM Regression & Cost Benchmarker">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster C · Developer Micro-Tool (BYOK) · Idea #09</div>
+        <h2>PromptDiff — Local-First BYOK LLM Prompt Regression &amp; Cost Bench</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-violet">Fit: 8.5 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Browser-based side-by-side LLM evaluation workbench. Users paste their own <strong>OpenAI, Anthropic, or Gemini
+          API keys (BYOK)</strong> stored only in session memory—calls go straight from browser to provider, keeping
+          our COGS at <strong>$0.00</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Token/cost calculator + 10-row side-by-side prompt comparison.</li>
+          <li><strong>Pro ($29 one-time):</strong> Unlimited CSV test-case batching, JSON schema/regex assertion checks, latency/cost matrix, and HTML/Markdown diff report export.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">llm prompt diff tool</span>
+          <span class="query-chip">compare gpt vs claude cost</span>
+          <span class="query-chip">local prompt evaluation tool</span>
+          <span class="query-chip">openai token cost calculator</span>
+        </div>
+        <p style="margin-top:6px;">Model-vs-model pricing &amp; latency benchmark pages updated as new models ship.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Add new model pricing tables &amp; Ollama/local-endpoint support.</li>
+          <li><strong>Key Risk:</strong> CORS blocks on some LLM endpoints. <em>Mitigation:</em> Prioritize CORS-enabled providers + tiny optional local proxy script.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster C · Developer Micro-Tool (BYOK) · MVP Effort: Medium</span>
+      <span>Slide 12 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: IDEA #10 -->
+  <section class="slide" data-title="#10 PrintReady — KDP & POD Preflight Studio">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster D · Publishing &amp; Founder Kit · Idea #10</div>
+        <h2>PrintReady — Browser KDP / IngramSpark Spine, Bleed &amp; DPI Preflight</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-amber">Fit: 9.0 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Client-side PDF &amp; cover inspector for self-publishers and print-on-demand sellers. Calculates exact
+          <strong>spine width</strong> by paper type/page count, flags low-DPI images (&lt;300 DPI), and overlays
+          bleed/margin/barcode safe zones in-browser.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Instant KDP/IngramSpark spine calculator + PDF preflight pass/fail report.</li>
+          <li><strong>Author Pass ($19 one-time):</strong> One-click auto-resize/add-bleed PDF fixer, custom trim-size cover templates, and print-ready CMYK check.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">kdp spine width calculator</span>
+          <span class="query-chip">check pdf bleed 300 dpi online</span>
+          <span class="query-chip">ingramspark cover template generator</span>
+          <span class="query-chip">fix kdp margin error pdf</span>
+        </div>
+        <p style="margin-top:6px;">High-frustration moment: authors blocked by KDP automated rejection emails.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Expand to Lulu, Blurb, Etsy printable wall-art sizes, and greeting card bleeds.</li>
+          <li><strong>Key Risk:</strong> Spec drift from KDP/IngramSpark. <em>Mitigation:</em> Versioned JSON spec table easy to update in minutes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster D · Publishing &amp; Founder Kit · MVP Effort: Low–Medium</span>
+      <span>Slide 13 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: IDEA #11 -->
+  <section class="slide" data-title="#11 UnitEcon — SaaS & E-Comm Financial Modeler">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster D · Publishing &amp; Founder Kit · Idea #11</div>
+        <h2>UnitEcon — Interactive SaaS, E-Commerce &amp; Runway Modeler</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-amber">Fit: 8.5 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          Interactive static financial modeling studio with live sliders for CAC, LTV, churn, gross margin, payback period,
+          and hiring runway. Zero backend database—scenarios save locally as shareable URL hashes or JSON files.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Full interactive web calculators + sensitivity charts.</li>
+          <li><strong>Founder Pack ($29 one-time):</strong> Unlocked Excel/Google Sheets 3-year model templates, SaaS/DTC/Marketplace variants, and board-ready PDF summary export.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">saas unit economics calculator</span>
+          <span class="query-chip">ltv cac payback period tool</span>
+          <span class="query-chip">startup runway model template</span>
+          <span class="query-chip">ecommerce contribution margin calc</span>
+        </div>
+        <p style="margin-top:6px;">Every calculator page pairs a free interactive widget with an instant spreadsheet pack upsell.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Add vertical models (AI token-margin SaaS, agency retainer, newsletter/media).</li>
+          <li><strong>Key Risk:</strong> Generic calculator competition. <em>Mitigation:</em> Differentiate with instant scenario URL sharing + clean board-deck PDF export.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster D · Publishing &amp; Founder Kit · MVP Effort: Low</span>
+      <span>Slide 14 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: IDEA #12 -->
+  <section class="slide" data-title="#12 StoreShot — App Store & CWS Screenshot Studio">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Cluster D · Publishing &amp; Founder Kit · Idea #12</div>
+        <h2>StoreShot — App Store, Play Store &amp; CWS Screenshot Studio</h2>
+      </div>
+      <div class="meta-row">
+        <span class="badge badge-amber">Fit: 9.5 / 10</span>
+        <span class="badge badge-emerald">$0 COGS</span>
+      </div>
+    </div>
+
+    <div class="idea-grid">
+      <div class="card">
+        <div class="card-title">Product &amp; $0-COGS Architecture</div>
+        <p>
+          HTML5 Canvas + JSZip batch screenshot generator running 100% client-side. Drop raw app/extension captures,
+          pick device frames, gradients, and headline typography, and export pixel-exact dimensions for
+          <strong>iOS, iPadOS, Android, and Chrome Web Store</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Monetization &amp; Margin (~95%)</div>
+        <ul>
+          <li><strong>Free Tier:</strong> Design &amp; export a single screenshot size with standard frame.</li>
+          <li><strong>Pro ($19 one-time):</strong> One-click export of all required store resolutions in a single ZIP, 20+ high-converting layout templates, and multi-language text batching.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Pure-SEO Acquisition Engine</div>
+        <div class="query-chips">
+          <span class="query-chip">app store screenshot sizes 2026</span>
+          <span class="query-chip">chrome web store screenshot generator</span>
+          <span class="query-chip">google play feature graphic maker</span>
+          <span class="query-chip">ios screenshot mockup free</span>
+        </div>
+        <p style="margin-top:6px;">Immediate visual "aha" moment; builders gladly pay $19 to save 3 hours in Figma.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">90-Day Validation &amp; Risk Mitigation</div>
+        <ul>
+          <li><strong>Compounding (&gt;=3% MoM):</strong> Add Mac App Store, Shopify App Store, Product Hunt gallery, and VS Code Marketplace presets.</li>
+          <li><strong>Key Risk:</strong> Apple/Google changing required pixel dimensions. <em>Mitigation:</em> Maintain up-to-date spec reference table as an SEO magnet itself.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Cluster D · Publishing &amp; Founder Kit · MVP Effort: Low</span>
+      <span>Slide 15 / 16</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: TOP 3 PICKS & NEXT STEPS -->
+  <section class="slide" data-title="Top 3 Picks & Stage 0 → Stage 1 Next Steps">
+    <div class="slide-header">
+      <div>
+        <div class="eyebrow">Decision &amp; Execution Handoff</div>
+        <h2>Top 3 Recommended Picks &amp; Next Steps</h2>
+      </div>
+      <span class="badge badge-emerald">Ready to Build</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="border-color: rgba(245,158,11,0.45);">
+        <div class="card-title" style="color:var(--amber);">Pick 1 · Fastest Build &amp; Conversion</div>
+        <p><strong>#12 StoreShot</strong></p>
+        <ul>
+          <li><strong>Why:</strong> Low MVP effort, pure Canvas/JSZip, instant visual payoff.</li>
+          <li><strong>Buyer:</strong> Indie devs &amp; agencies who need compliant store assets today.</li>
+          <li><strong>SEO Wedge:</strong> Store dimension guides + generator.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color: rgba(6,182,212,0.45);">
+        <div class="card-title" style="color:var(--cyan);">Pick 2 · Strongest Privacy Moat</div>
+        <p><strong>#01 RedactionKit</strong></p>
+        <ul>
+          <li><strong>Why:</strong> Legal/HR/medical users refuse to upload sensitive PDFs to random servers.</li>
+          <li><strong>Buyer:</strong> High willingness to pay ($19–$9/mo) for batch + regex presets.</li>
+          <li><strong>SEO Wedge:</strong> "redact pdf without uploading".</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color: rgba(139,92,246,0.45);">
+        <div class="card-title" style="color:var(--violet);">Pick 3 · Largest SEO Surface</div>
+        <p><strong>#08 SchemaCraft</strong></p>
+        <ul>
+          <li><strong>Why:</strong> Combinatorial {Format A} → {Format B} pages compound organic traffic.</li>
+          <li><strong>Buyer:</strong> Full-stack devs who value a $24 lifetime multi-table + CLI tool.</li>
+          <li><strong>SEO Wedge:</strong> "json to zod", "sql to prisma".</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 14px;">
+      <div class="card-title">What Happens When You Pick One (#1–#12)</div>
+      <p>
+        <strong>1.</strong> Bootstrap <code>VENTURE.md</code> and <code>LEDGER.md</code> from <code>auto-business-charter</code> templates (Stage 0 → Stage 1). &nbsp;
+        <strong>2.</strong> Build the Pure-SEO MVP locally with <code>$0 COGS</code>, schema markup, and <code>sitemap.xml</code>. &nbsp;
+        <strong>3.</strong> Stage drafts locally and pause at Mandatory Human Checkpoints before MoR/payment setup or public launch.
+      </p>
+    </div>
+
+    <div class="slide-footer">
+      <span>Reply with your chosen number (#1–#12) to begin Stage 0 → Stage 1 execution</span>
+      <span>Slide 16 / 16</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM CONTROLS -->
+<footer class="controls-bar">
+  <div class="controls-group">
+    <button class="btn" id="prevBtn" title="Previous Slide (←)">← Prev</button>
+    <span class="slide-counter" id="slideCounter">1 / 16</span>
+    <button class="btn" id="nextBtn" title="Next Slide (→)">Next →</button>
+  </div>
+
+  <div class="hint">Keys: ←/→ Navigate · S Summary · G Grid · P Print/PDF</div>
+
+  <div class="controls-group">
+    <button class="btn btn-accent" id="summaryBtn" title="Jump to 1-Page Summary (S)">Summary (S)</button>
+    <button class="btn" id="gridBtn" title="Slide Overview Grid (G)">Overview (G)</button>
+    <button class="btn" id="printBtn" title="Print or Save as PDF (P)">Print / PDF (P)</button>
+  </div>
+</footer>
+
+<!-- OVERVIEW MODAL -->
+<div class="overview-modal" id="overviewModal">
+  <div class="overview-header">
+    <div>
+      <div class="eyebrow">Slide Overview</div>
+      <h2>Jump to Any Slide (1–16)</h2>
+    </div>
+    <button class="btn" id="closeGridBtn">Close (Esc)</button>
+  </div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const summaryBtn = document.getElementById('summaryBtn');
+  const gridBtn = document.getElementById('gridBtn');
+  const printBtn = document.getElementById('printBtn');
+  const closeGridBtn = document.getElementById('closeGridBtn');
+  const slideCounter = document.getElementById('slideCounter');
+  const progressBar = document.getElementById('progressBar');
+  const overviewModal = document.getElementById('overviewModal');
+  const overviewGrid = document.getElementById('overviewGrid');
+
+  function showSlide(index) {
+    const clamped = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === clamped));
+    current = clamped;
+    slideCounter.textContent = (current + 1) + ' / ' + total;
+    if (progressBar) {
+      progressBar.style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
+    }
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    renderOverviewCards();
+  }
+
+  function renderOverviewCards() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((slide, idx) => {
+      const card = document.createElement('div');
+      card.className = 'overview-card' + (idx === current ? ' current' : '');
+      const num = document.createElement('div');
+      num.className = 'overview-num';
+      num.textContent = 'SLIDE ' + String(idx + 1).padStart(2, '0');
+      const title = document.createElement('div');
+      title.className = 'overview-title';
+      title.textContent = slide.dataset.title || ('Slide ' + (idx + 1));
+      const sub = document.createElement('div');
+      sub.className = 'overview-sub';
+      sub.textContent = idx === current ? 'Currently viewing' : 'Click to open';
+      card.appendChild(num);
+      card.appendChild(title);
+      card.appendChild(sub);
+      card.addEventListener('click', () => {
+        showSlide(idx);
+        toggleOverview(false);
+      });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function toggleOverview(force) {
+    const open = typeof force === 'boolean' ? force : !overviewModal.classList.contains('open');
+    overviewModal.classList.toggle('open', open);
+  }
+
+  prevBtn.addEventListener('click', () => showSlide(current - 1));
+  nextBtn.addEventListener('click', () => showSlide(current + 1));
+  summaryBtn.addEventListener('click', () => { toggleOverview(false); showSlide(1); });
+  gridBtn.addEventListener('click', () => toggleOverview());
+  closeGridBtn.addEventListener('click', () => toggleOverview(false));
+  printBtn.addEventListener('click', () => window.print());
+
+  document.querySelectorAll('tr.idea-row[data-jump]').forEach((row) => {
+    row.addEventListener('click', () => {
+      const targetSlideNumber = parseInt(row.dataset.jump, 10);
+      if (!Number.isNaN(targetSlideNumber)) {
+        showSlide(targetSlideNumber - 1);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overviewModal.classList.contains('open')) {
+      toggleOverview(false);
+      return;
+    }
+    if (overviewModal.classList.contains('open')) return;
+
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      showSlide(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      showSlide(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      showSlide(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      showSlide(total - 1);
+    } else if (e.key === 'g' || e.key === 'G') {
+      e.preventDefault();
+      toggleOverview();
+    } else if (e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      showSlide(1);
+    } else if (e.key === 'p' || e.key === 'P') {
+      e.preventDefault();
+      window.print();
+    }
+  });
+
+  showSlide(0);
+})();
+</script>
+</body>
+</html>

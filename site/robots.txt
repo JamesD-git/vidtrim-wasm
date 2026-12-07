@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jamesd-git.github.io/vidtrim-wasm/sitemap.xml
