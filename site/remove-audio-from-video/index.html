@@ -4,52 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Remove Audio from Video Offline in Browser — VidTrim WASM</title>
-  <meta name="description" content="Mute MP4/MOV videos instantly without re-encoding, or extract audio to MP3 locally in your browser with zero uploads.">
+  <meta name="description" content="Mute MP4, MOV, WebM, or MKV videos instantly without re-encoding video frames, 100% locally in your browser with zero server uploads.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="canonical" href="https://jamesd-git.github.io/vidtrim-wasm/remove-audio-from-video/">
   <meta property="og:title" content="Remove Audio from Video Offline in Browser — VidTrim WASM">
-  <meta property="og:description" content="Mute MP4/MOV videos instantly without re-encoding, or extract audio to MP3 locally in your browser with zero uploads.">
+  <meta property="og:description" content="Mute MP4, MOV, WebM, or MKV videos instantly without re-encoding video frames, 100% locally in your browser with zero server uploads.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jamesd-git.github.io/vidtrim-wasm/remove-audio-from-video/">
+  <meta property="og:image" content="https://jamesd-git.github.io/vidtrim-wasm/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Remove Audio from Video Offline in Browser — VidTrim WASM">
+  <meta name="twitter:description" content="Mute MP4, MOV, WebM, or MKV videos instantly without re-encoding video frames, 100% locally in your browser with zero server uploads.">
+  <meta name="twitter:image" content="https://jamesd-git.github.io/vidtrim-wasm/og-image.png">
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "VidTrim WASM", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://jamesd-git.github.io/vidtrim-wasm/remove-audio-from-video/", "description": "Mute MP4/MOV videos instantly without re-encoding, or extract audio to MP3 locally in your browser with zero uploads."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"VidTrim WASM","applicationCategory":"MultimediaApplication","operatingSystem":"Web Browser","url":"https://jamesd-git.github.io/vidtrim-wasm/remove-audio-from-video/","image":"https://jamesd-git.github.io/vidtrim-wasm/og-image.png","description":"Mute MP4, MOV, WebM, or MKV videos instantly without re-encoding video frames, 100% locally in your browser with zero server uploads.","featureList":["100% client-side FFmpeg.wasm processing with zero uploads","Compress MP4/MOV/WebM to 8MB, 10MB, 16MB, or 25MB","Instant stream-copy trimming and audio removal","Convert MOV and WebM to H.264 MP4 locally","Two-stage palettegen/paletteuse GIF export","Extract audio track to VBR MP3"],"offers":[{"@type":"Offer","name":"Free Browser Studio (720p single-file)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"VidTrim WASM Pro Pass (4K, 2-Pass, Batch)","price":"15","priceCurrency":"USD"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does removing audio reduce video sharpness or resolution?","acceptedAnswer":{"@type":"Answer","text":"Not at all. Using -c:v copy copies compressed video packets untouched, preserving 100% of original resolution, frame rate, and sharpness."}},{"@type":"Question","name":"Does removing audio also reduce file size?","acceptedAnswer":{"@type":"Answer","text":"Yes—you save the exact size of the stripped audio stream (typically ~1 MB per minute of stereo audio). For bigger size reductions, switch to Compress and uncheck 'Include audio'."}},{"@type":"Question","name":"What if I want the audio track instead of the video?","acceptedAnswer":{"@type":"Answer","text":"Switch the Audio Action dropdown to 'Extract Audio as MP3' or visit our dedicated Extract Audio tool."}},{"@type":"Question","name":"Why is muting so much faster than compressing?","acceptedAnswer":{"@type":"Answer","text":"Copying existing video packets without running an H.264 encoder takes minimal CPU, so even 100 MB clips finish almost immediately."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VidTrim WASM","item":"https://jamesd-git.github.io/vidtrim-wasm/"},{"@type":"ListItem","position":2,"name":"Mute Video","item":"https://jamesd-git.github.io/vidtrim-wasm/remove-audio-from-video/"}]}]}</script>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-row">
       <a href="../" class="brand"><span class="brand-dot"></span>VidTrim WASM</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="../" class="">Compress</a>
-        <a href="../compress-video-to-10mb/" class="">10MB Preset</a>
-        <a href="../trim-mp4-in-browser/" class="">Trim MP4</a>
-        <a href="../video-to-gif/" class="">Video to GIF</a>
-        <a href="../remove-audio-from-video/" class="active">Mute / Audio</a>
-        <button class="btn btn-pro" type="button" data-open-pro>Pro ($15)</button>
+        <a href="../">Compress</a>
+        <a href="../compress-video-to-10mb/">10MB Preset</a>
+        <a href="../trim-mp4-in-browser/">Trim MP4</a>
+        <a href="../mov-to-mp4-in-browser/">MOV → MP4</a>
+        <a href="../video-to-gif/">Video to GIF</a>
+        <a href="../remove-audio-from-video/" class="active">Mute / MP3</a>
+        <button class="btn btn-pro nav-pro-btn" type="button" data-open-pro>Pro ($15)</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">Stream-Copy Mute & MP3 Extract</div>
-      <h1>Remove Audio from Video or Extract MP3 Locally</h1>
-      <p class="hero-sub">Strip background mic noise from screen recordings using instant stream copy, or extract clean MP3 audio—100% client-side.</p>
+      <div class="eyebrow">Instant Stream-Copy Mute</div>
+      <h1>Remove Audio from Video Offline — Zero Quality Loss</h1>
+      <p class="hero-sub">Strip accidental microphone audio or background noise from screen recordings using instant stream copy (-an -c:v copy).</p>
     </section>
 
-    <section class="studio-card" id="vidtrim-app" data-default-mode="audio" data-default-mb="10" aria-label="VidTrim Browser Studio">
-      <div class="mode-tabs" role="tablist">
-        <button class="mode-tab" type="button" data-mode="compress">Compress to Target MB</button>
-        <button class="mode-tab" type="button" data-mode="trim">Trim Clip</button>
-        <button class="mode-tab" type="button" data-mode="gif">Video → GIF</button>
-        <button class="mode-tab" type="button" data-mode="audio">Mute / Extract Audio</button>
+    <section class="studio-card" id="vidtrim-app" data-default-mode="audio" data-default-mb="10" data-default-audio="mute" data-default-convert="mp4" aria-label="VidTrim Browser Studio">
+      <div class="mode-tabs" role="tablist" aria-label="Processing modes">
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="compress">Compress to MB</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="trim">Trim Clip</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="convert">Convert MP4 / WebM</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="gif">Video → GIF</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="audio">Mute / Extract MP3</button>
       </div>
 
       <div class="studio-grid">
         <div>
           <div class="dropzone" id="vtDropzone">
-            <p>Drop an MP4, WebM, or MOV file here — processed 100% locally in your browser.</p>
+            <p>Drop MP4, WebM, MOV, or MKV files here — processed 100% locally in your browser.</p>
             <div class="btn-row">
               <label class="btn btn-primary" for="vtFileInput">Choose Video File</label>
-              <input id="vtFileInput" type="file" accept="video/*" hidden>
+              <input id="vtFileInput" type="file" accept="video/*" multiple hidden>
               <button class="btn" type="button" id="vtSampleBtn">Load 3s Sample Video</button>
             </div>
           </div>
@@ -59,9 +67,17 @@
             <div class="file-meta" id="vtFileMeta"></div>
           </div>
 
+          <div class="batch-wrap" id="vtBatchWrap" style="display:none;">
+            <div class="batch-title">Pro Batch Queue</div>
+            <ul class="batch-list" id="vtBatchList"></ul>
+          </div>
+
           <div class="output-box" id="vtOutputBox">
-            <div class="file-meta" id="vtOutputMeta" style="margin-top:0; margin-bottom:10px; color:#a7f3d0;"></div>
+            <div class="file-meta" id="vtOutputMeta" style="margin-top:0; margin-bottom:8px; color:#a7f3d0;"></div>
+            <div class="savings-badge ok" id="vtOutputSavings"></div>
+            <div class="output-preview" id="vtOutputPreview"></div>
             <a class="btn btn-primary" id="vtDownloadBtn" download>Download Processed File</a>
+            <div class="batch-downloads" id="vtBatchDownloads"></div>
           </div>
         </div>
 
@@ -71,40 +87,114 @@
           <div class="field" data-panel="compress">
             <label for="vtTargetMb">Target File Size (MB)</label>
             <div class="preset-row">
-              <button class="preset-chip" type="button" data-mb="8">8 MB (Discord)</button>
               <button class="preset-chip" type="button" data-mb="10">10 MB (GitHub)</button>
+              <button class="preset-chip" type="button" data-mb="8">8 MB (Discord)</button>
               <button class="preset-chip" type="button" data-mb="25">25 MB (Email)</button>
             </div>
-            <input id="vtTargetMb" type="number" min="1" max="500" step="1" value="10">
+            <input id="vtTargetMb" type="number" min="0.5" max="500" step="0.5" value="10">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtMaxHeight">Max Resolution</label>
+                <select id="vtMaxHeight">
+                  <option value="720" selected>720p (Free Max)</option>
+                  <option value="480">480p (Compact)</option>
+                  <option value="360">360p (Long Clips)</option>
+                  <option value="1080" data-pro-option>1080p HD (Pro)</option>
+                  <option value="2160" data-pro-option>4K UHD (Pro)</option>
+                  <option value="0" data-pro-option>Original Size (Pro)</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <label class="checkbox-row" for="vtIncludeAudio">
+                  <input id="vtIncludeAudio" type="checkbox" checked>
+                  Include audio
+                </label>
+                <label class="checkbox-row" for="vtTwoPass">
+                  <input id="vtTwoPass" type="checkbox">
+                  2-Pass Exact MB <span class="pro-tag">PRO</span>
+                </label>
+              </div>
+            </div>
           </div>
 
-          <div class="field two-col" data-panel="trim" style="display:none;">
-            <div class="field">
-              <label for="vtTrimStart">Start (sec)</label>
-              <input id="vtTrimStart" type="number" min="0" step="0.1" value="0">
+          <div class="field" data-panel="trim" style="display:none;">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtTrimStart">Start (sec)</label>
+                <input id="vtTrimStart" type="number" min="0" step="0.1" value="0">
+              </div>
+              <div class="field">
+                <label for="vtTrimEnd">End (sec)</label>
+                <input id="vtTrimEnd" type="number" min="0.2" step="0.1" value="3">
+              </div>
             </div>
-            <div class="field">
-              <label for="vtTrimEnd">End (sec)</label>
-              <input id="vtTrimEnd" type="number" min="0.2" step="0.1" value="3">
+            <div class="trim-actions">
+              <button class="btn btn-sm" type="button" id="vtSetStartBtn">Set Start from Playhead</button>
+              <button class="btn btn-sm" type="button" id="vtSetEndBtn">Set End from Playhead</button>
             </div>
+            <label class="checkbox-row" for="vtTrimReencode">
+              <input id="vtTrimReencode" type="checkbox">
+              Frame-accurate MP4 re-encode (slower than stream copy)
+            </label>
           </div>
 
-          <div class="field two-col" data-panel="gif" style="display:none;">
+          <div class="field two-col" data-panel="convert" style="display:none;">
             <div class="field">
-              <label for="vtGifFps">Frame Rate</label>
-              <select id="vtGifFps">
-                <option value="10">10 fps (Smallest)</option>
-                <option value="12" selected>12 fps (Balanced)</option>
-                <option value="15">15 fps (Smooth)</option>
+              <label for="vtConvertFormat">Output Format</label>
+              <select id="vtConvertFormat">
+                <option value="mp4" selected>MP4 (H.264 + AAC)</option>
+                <option value="webm">WebM (VP8 + Vorbis)</option>
               </select>
             </div>
             <div class="field">
-              <label for="vtGifWidth">Width (px)</label>
-              <select id="vtGifWidth">
-                <option value="480" selected>480 px</option>
-                <option value="640">640 px</option>
-                <option value="720">720 px</option>
+              <label for="vtConvertQuality">Quality Preset</label>
+              <select id="vtConvertQuality">
+                <option value="balanced" selected>Balanced (Recommended)</option>
+                <option value="high">High Clarity</option>
+                <option value="small">Compact File</option>
               </select>
+            </div>
+          </div>
+
+          <div class="field" data-panel="gif" style="display:none;">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtGifFps">Frame Rate</label>
+                <select id="vtGifFps">
+                  <option value="10">10 fps (Smallest)</option>
+                  <option value="12" selected>12 fps (Balanced)</option>
+                  <option value="15">15 fps (Smooth)</option>
+                  <option value="20" data-pro-option>20 fps (Pro)</option>
+                  <option value="24" data-pro-option>24 fps (Pro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vtGifWidth">Width (px)</label>
+                <select id="vtGifWidth">
+                  <option value="480" selected>480 px</option>
+                  <option value="640">640 px</option>
+                  <option value="720">720 px</option>
+                  <option value="960" data-pro-option>960 px HD (Pro)</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="vtGifDither">Dithering <span class="pro-tag">PRO</span></label>
+                <select id="vtGifDither">
+                  <option value="bayer" selected>Bayer (Free Default)</option>
+                  <option value="sierra2_4a" data-pro-option>Sierra2_4a (Pro)</option>
+                  <option value="floyd_steinberg" data-pro-option>Floyd-Steinberg (Pro)</option>
+                  <option value="none" data-pro-option>Sharp UI / None (Pro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vtGifPaletteMode">Palette Mode <span class="pro-tag">PRO</span></label>
+                <select id="vtGifPaletteMode">
+                  <option value="diff" selected>Diff Motion (Free)</option>
+                  <option value="full" data-pro-option>Full Frame (Pro)</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -112,13 +202,15 @@
             <label for="vtAudioMode">Audio Action</label>
             <select id="vtAudioMode">
               <option value="mute" selected>Remove Audio Track (Instant Stream Copy)</option>
-              <option value="mp3">Extract Audio as MP3</option>
+              <option value="mp3">Extract Audio as MP3 (VBR)</option>
             </select>
           </div>
 
           <div class="estimate-box" id="vtEstimateBox">
             Load a video or click 'Load 3s Sample Video' to preview bitrate &amp; size estimates.
           </div>
+
+          <div class="pro-hint" id="vtProHint" role="status"></div>
 
           <div class="progress-wrap" id="vtProgressWrap">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="vtProgressFill"></div></div>
@@ -131,10 +223,115 @@
       </div>
     </section>
 
-    <section class="seo-section" aria-label="Features and FAQ">
-      <article class="info-card"><h2>Instant Video Mute (No Quality Loss)</h2><p>Uses FFmpeg stream copy (-an -c:v copy) to strip the audio track without re-encoding video frames.</p></article>
-<article class="info-card"><h2>Local MP3 Extraction</h2><p>Need just the voiceover or audio track? Extract directly to MP3 inside your browser.</p></article>
-<article class="info-card"><h2>Zero Privacy Exposure</h2><p>Accidental mic audio or sensitive meetings never leave your laptop.</p></article>
+    <section class="seo-section" aria-label="Core Benefits">
+      <article class="info-card"><h2>Zero Video Re-Encoding = Zero Quality Loss</h2><p>Most online 'mute video' pages decode and re-encode every video frame just to drop audio. VidTrim passes -an -c:v copy to FFmpeg.wasm, stripping the audio stream in seconds while preserving original pixels bit-for-bit.</p></article>
+      <article class="info-card"><h2>Protects Against Embarrassing Mic Leaks</h2><p>Accidentally left your laptop mic unmuted during a bug capture or Zoom clip? Remove the audio track locally before ever attaching the file to Slack, GitHub, or email—nothing leaks to an external server first.</p></article>
+      <article class="info-card"><h2>Preserves MP4, MOV, WebM &amp; MKV Containers</h2><p>Muted exports keep your original container extension so MP4 stays MP4, MOV stays MOV, and WebM stays WebM without format surprises.</p></article>
+    </section>
+
+    <section class="guide-section" aria-label="Mute Video vs. Extract MP3 Actions">
+      <h2>Mute Video vs. Extract MP3 Actions</h2>
+      <p class="guide-intro">Choose instant lossless video muting or local MP3 audio extraction inside the same tool.</p>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Action</th><th>FFmpeg Operation</th><th>Video Re-Encoding?</th><th>Output File</th></tr></thead>
+          <tbody>
+            <tr><td>Remove Audio Track (Mute)</td><td>-an -c:v copy</td><td>None (100% lossless)</td><td>vidtrim-muted.&lt;original-ext&gt;</td></tr>
+            <tr><td>Extract Audio as MP3</td><td>-vn -acodec libmp3lame -q:a 2</td><td>Video dropped</td><td>vidtrim-audio.mp3 (~190 kbps VBR)</td></tr>
+            <tr><td>Compress + Mute Audio</td><td>H.264 target MB with -an</td><td>Yes (hits target MB)</td><td>vidtrim-compressed.mp4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">Step 1</span>
+          <h3>Load Your Video Locally</h3>
+          <p>Drop an MP4, MOV, WebM, or MKV recording—nothing uploads off your device.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 2</span>
+          <h3>Keep 'Remove Audio Track' Selected</h3>
+          <p>Mute mode is pre-selected to strip all audio channels cleanly using video stream copy.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 3</span>
+          <h3>Verify Silence &amp; Download</h3>
+          <p>Preview the muted video directly in your browser output card and download instantaneously.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section faq-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does removing audio reduce video sharpness or resolution?</summary>
+          <p>Not at all. Using -c:v copy copies compressed video packets untouched, preserving 100% of original resolution, frame rate, and sharpness.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does removing audio also reduce file size?</summary>
+          <p>Yes—you save the exact size of the stripped audio stream (typically ~1 MB per minute of stereo audio). For bigger size reductions, switch to Compress and uncheck 'Include audio'.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I want the audio track instead of the video?</summary>
+          <p>Switch the Audio Action dropdown to 'Extract Audio as MP3' or visit our dedicated Extract Audio tool.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why is muting so much faster than compressing?</summary>
+          <p>Copying existing video packets without running an H.264 encoder takes minimal CPU, so even 100 MB clips finish almost immediately.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guide-section tools-hub" aria-label="All Zero-Upload Browser Tools">
+      <h2>All Zero-Upload Browser Tools</h2>
+      <p class="guide-intro">Switch directly to the preset or converter matching your target platform—every tool runs 100% client-side with zero uploads.</p>
+      <div class="tools-grid">
+        <a class="tool-link-card" href="../">
+          <strong>Video Studio Home</strong>
+          <span>Compress, trim, convert &amp; mute locally</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-to-10mb/">
+          <strong>Compress to 10MB</strong>
+          <span>Hit GitHub PR &amp; issue 10MB ceilings</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-for-discord/">
+          <strong>Compress for Discord</strong>
+          <span>Fit 8MB &amp; 10MB Nitro-free upload limits</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-for-email/">
+          <strong>Compress for Email</strong>
+          <span>Stay safely under 25MB Gmail &amp; 20MB Outlook caps</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-for-whatsapp/">
+          <strong>Compress for WhatsApp</strong>
+          <span>Hit WhatsApp's 16MB native video ceiling</span>
+        </a>
+        <a class="tool-link-card" href="../trim-mp4-in-browser/">
+          <strong>Trim MP4</strong>
+          <span>Cut start/end clips with instant stream copy</span>
+        </a>
+        <a class="tool-link-card" href="../mov-to-mp4-in-browser/">
+          <strong>MOV to MP4</strong>
+          <span>Convert Apple MOV recordings to universal MP4</span>
+        </a>
+        <a class="tool-link-card" href="../webm-to-mp4-in-browser/">
+          <strong>WebM to MP4</strong>
+          <span>Convert Chrome/Loom WebM recordings to MP4</span>
+        </a>
+        <a class="tool-link-card" href="../video-to-gif/">
+          <strong>Video to GIF</strong>
+          <span>Two-stage palettegen + Lanczos GIFs for docs</span>
+        </a>
+        <a class="tool-link-card current" href="../remove-audio-from-video/">
+          <strong>Mute Video</strong>
+          <span>Strip audio losslessly with instant stream copy</span>
+        </a>
+        <a class="tool-link-card" href="../extract-audio-from-video/">
+          <strong>Extract MP3</strong>
+          <span>Extract crisp VBR MP3 audio locally</span>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -142,6 +339,8 @@
     <div class="container footer-row">
       <span>VidTrim WASM · 100% Client-Side FFmpeg.wasm · Zero Server Uploads</span>
       <span>
+        <a href="../compress-video-for-discord/">Discord 8MB</a> ·
+        <a href="../compress-video-for-email/">Email 20MB</a> ·
         <a href="../privacy/">Privacy</a> ·
         <a href="../terms/">Terms</a>
       </span>
@@ -153,21 +352,34 @@
       <h2 id="vtProTitle">VidTrim WASM Pro — $15 One-Time</h2>
       <p>Upgrade once for local power workflows with zero recurring subscription:</p>
       <ul>
-        <li>4K / 60fps local exports (free tier supports up to 720p)</li>
-        <li>Multi-file batch processing queue</li>
-        <li>Two-pass exact-MB bitrate targeting</li>
-        <li>Custom GIF palette &amp; dithering presets</li>
+        <li>1080p, 4K &amp; Original-resolution exports (Free supports up to 720p)</li>
+        <li>Multi-file sequential batch processing queue</li>
+        <li>Two-pass exact-MB bitrate targeting for tight ceilings</li>
+        <li>High-FPS (20–24 fps), 960px &amp; Sierra/Floyd-Steinberg GIF dithering</li>
       </ul>
+      <div class="pro-active-banner" id="vtProActiveBanner"></div>
       <div class="modal-note" id="vtProNote">
         Live checkout is pending owner payment-rail activation. All free 720p single-file tools work immediately with zero signup.
       </div>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <a class="btn btn-primary" id="vtProCheckoutBtn" href="#" target="_blank" rel="noopener" style="display:none;">Get Pro Pass ($15 One-Time)</a>
+        <button class="btn" type="button" id="vtProDeactivateBtn" style="display:none;">Remove Key</button>
+      </div>
+      <form class="key-form" id="vtProKeyForm">
+        <label for="vtProKeyInput">Already purchased? Enter your Pro Pass key (saved locally in this browser):</label>
+        <div class="key-input-row">
+          <input id="vtProKeyInput" type="text" placeholder="VTP1-XXXX-XXXX-CCCC" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Activate</button>
+        </div>
+        <div class="key-feedback" id="vtProKeyFeedback" aria-live="polite"></div>
+      </form>
       <div class="btn-row" style="justify-content:flex-end;">
-        <a class="btn btn-primary" id="vtProCheckoutBtn" href="#" target="_blank" rel="noopener" style="display:none;">Continue to Checkout ($15)</a>
         <button class="btn" type="button" id="vtCloseProBtn">Close</button>
       </div>
     </div>
   </div>
 
+  <script src="../core.js"></script>
   <script src="../app.js"></script>
 </body>
 </html>

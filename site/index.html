@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VidTrim WASM — Zero-Upload Browser Video Compressor, Trimmer & GIF Maker</title>
-  <meta name="description" content="Compress video to 10MB, trim MP4 in browser, convert screen recordings to GIF, or strip audio 100% locally with FFmpeg.wasm. Zero server uploads.">
+  <title>VidTrim WASM — Zero-Upload Browser Video Compressor &amp; Trimmer</title>
+  <meta name="description" content="Compress video to 8MB, 10MB, or 25MB, trim MP4/WebM clips, convert MOV to MP4, or make GIFs 100% locally in your browser with zero server uploads.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="canonical" href="https://jamesd-git.github.io/vidtrim-wasm/">
-  <meta property="og:title" content="VidTrim WASM — Zero-Upload Browser Video Compressor, Trimmer & GIF Maker">
-  <meta property="og:description" content="Compress video to 10MB, trim MP4 in browser, convert screen recordings to GIF, or strip audio 100% locally with FFmpeg.wasm. Zero server uploads.">
+  <meta property="og:title" content="VidTrim WASM — Zero-Upload Browser Video Compressor &amp; Trimmer">
+  <meta property="og:description" content="Compress video to 8MB, 10MB, or 25MB, trim MP4/WebM clips, convert MOV to MP4, or make GIFs 100% locally in your browser with zero server uploads.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jamesd-git.github.io/vidtrim-wasm/">
+  <meta property="og:image" content="https://jamesd-git.github.io/vidtrim-wasm/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VidTrim WASM — Zero-Upload Browser Video Compressor &amp; Trimmer">
+  <meta name="twitter:description" content="Compress video to 8MB, 10MB, or 25MB, trim MP4/WebM clips, convert MOV to MP4, or make GIFs 100% locally in your browser with zero server uploads.">
+  <meta name="twitter:image" content="https://jamesd-git.github.io/vidtrim-wasm/og-image.png">
   <link rel="stylesheet" href="./styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "VidTrim WASM", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://jamesd-git.github.io/vidtrim-wasm/", "description": "Compress video to 10MB, trim MP4 in browser, convert screen recordings to GIF, or strip audio 100% locally with FFmpeg.wasm. Zero server uploads."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"VidTrim WASM","applicationCategory":"MultimediaApplication","operatingSystem":"Web Browser","url":"https://jamesd-git.github.io/vidtrim-wasm/","image":"https://jamesd-git.github.io/vidtrim-wasm/og-image.png","description":"Compress video to 8MB, 10MB, or 25MB, trim MP4/WebM clips, convert MOV to MP4, or make GIFs 100% locally in your browser with zero server uploads.","featureList":["100% client-side FFmpeg.wasm processing with zero uploads","Compress MP4/MOV/WebM to 8MB, 10MB, 16MB, or 25MB","Instant stream-copy trimming and audio removal","Convert MOV and WebM to H.264 MP4 locally","Two-stage palettegen/paletteuse GIF export","Extract audio track to VBR MP3"],"offers":[{"@type":"Offer","name":"Free Browser Studio (720p single-file)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"VidTrim WASM Pro Pass (4K, 2-Pass, Batch)","price":"15","priceCurrency":"USD"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does VidTrim WASM ever upload my video to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All static HTML, JavaScript, and WebAssembly files load into your browser, and your video file is mounted directly from disk inside an isolated Web Worker. Zero bytes of media leave your device."}},{"@type":"Question","name":"Why does VidTrim target ~7,600 kbps-seconds per MB instead of 8,000?","acceptedAnswer":{"@type":"Answer","text":"MP4 container headers, keyframe spikes, and AAC audio framing add overhead. Leaving a small safety margin ensures a 10 MB preset reliably lands under 10,000,000 bytes (and 10 MiB) on the first pass."}},{"@type":"Question","name":"How large a file can FFmpeg.wasm handle in a browser?","acceptedAnswer":{"@type":"Answer","text":"Fast stream-copy trimming and muting use zero-copy WORKERFS mounts and finish in seconds even on multi-hundred-megabyte clips. Full re-encoding of very large (>250 MB) files can hit browser WASM memory caps, so trimming dead air first is recommended."}},{"@type":"Question","name":"What does the $15 one-time Pro Pass unlock?","acceptedAnswer":{"@type":"Answer","text":"Pro unlocks 1080p, 4K, and original-resolution exports, two-pass exact-MB encoding for tight bitrate budgets, multi-file sequential batch processing, and custom GIF palette/dithering controls with no recurring subscription."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VidTrim WASM","item":"https://jamesd-git.github.io/vidtrim-wasm/"}]}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -19,11 +25,12 @@
       <a href="./" class="brand"><span class="brand-dot"></span>VidTrim WASM</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="./" class="active">Compress</a>
-        <a href="./compress-video-to-10mb/" class="">10MB Preset</a>
-        <a href="./trim-mp4-in-browser/" class="">Trim MP4</a>
-        <a href="./video-to-gif/" class="">Video to GIF</a>
-        <a href="./remove-audio-from-video/" class="">Mute / Audio</a>
-        <button class="btn btn-pro" type="button" data-open-pro>Pro ($15)</button>
+        <a href="./compress-video-to-10mb/">10MB Preset</a>
+        <a href="./trim-mp4-in-browser/">Trim MP4</a>
+        <a href="./mov-to-mp4-in-browser/">MOV → MP4</a>
+        <a href="./video-to-gif/">Video to GIF</a>
+        <a href="./remove-audio-from-video/">Mute / MP3</a>
+        <button class="btn btn-pro nav-pro-btn" type="button" data-open-pro>Pro ($15)</button>
       </nav>
     </div>
   </header>
@@ -31,25 +38,26 @@
   <main class="container">
     <section class="hero">
       <div class="eyebrow">100% Client-Side · Zero Server Uploads</div>
-      <h1>Compress, Trim & Convert Video Privately in Your Browser</h1>
-      <p class="hero-sub">Hit exact 8MB Discord, 10MB GitHub, or 25MB email limits. Your video never leaves your device.</p>
+      <h1>Compress, Trim &amp; Convert Video Privately in Your Browser</h1>
+      <p class="hero-sub">Hit exact 8MB Discord, 10MB GitHub, 16MB WhatsApp, or 25MB email limits. Your video never leaves your device.</p>
     </section>
 
-    <section class="studio-card" id="vidtrim-app" data-default-mode="compress" data-default-mb="10" aria-label="VidTrim Browser Studio">
-      <div class="mode-tabs" role="tablist">
-        <button class="mode-tab" type="button" data-mode="compress">Compress to Target MB</button>
-        <button class="mode-tab" type="button" data-mode="trim">Trim Clip</button>
-        <button class="mode-tab" type="button" data-mode="gif">Video → GIF</button>
-        <button class="mode-tab" type="button" data-mode="audio">Mute / Extract Audio</button>
+    <section class="studio-card" id="vidtrim-app" data-default-mode="compress" data-default-mb="10" data-default-audio="mute" data-default-convert="mp4" aria-label="VidTrim Browser Studio">
+      <div class="mode-tabs" role="tablist" aria-label="Processing modes">
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="compress">Compress to MB</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="trim">Trim Clip</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="convert">Convert MP4 / WebM</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="gif">Video → GIF</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="audio">Mute / Extract MP3</button>
       </div>
 
       <div class="studio-grid">
         <div>
           <div class="dropzone" id="vtDropzone">
-            <p>Drop an MP4, WebM, or MOV file here — processed 100% locally in your browser.</p>
+            <p>Drop MP4, WebM, MOV, or MKV files here — processed 100% locally in your browser.</p>
             <div class="btn-row">
               <label class="btn btn-primary" for="vtFileInput">Choose Video File</label>
-              <input id="vtFileInput" type="file" accept="video/*" hidden>
+              <input id="vtFileInput" type="file" accept="video/*" multiple hidden>
               <button class="btn" type="button" id="vtSampleBtn">Load 3s Sample Video</button>
             </div>
           </div>
@@ -59,9 +67,17 @@
             <div class="file-meta" id="vtFileMeta"></div>
           </div>
 
+          <div class="batch-wrap" id="vtBatchWrap" style="display:none;">
+            <div class="batch-title">Pro Batch Queue</div>
+            <ul class="batch-list" id="vtBatchList"></ul>
+          </div>
+
           <div class="output-box" id="vtOutputBox">
-            <div class="file-meta" id="vtOutputMeta" style="margin-top:0; margin-bottom:10px; color:#a7f3d0;"></div>
+            <div class="file-meta" id="vtOutputMeta" style="margin-top:0; margin-bottom:8px; color:#a7f3d0;"></div>
+            <div class="savings-badge ok" id="vtOutputSavings"></div>
+            <div class="output-preview" id="vtOutputPreview"></div>
             <a class="btn btn-primary" id="vtDownloadBtn" download>Download Processed File</a>
+            <div class="batch-downloads" id="vtBatchDownloads"></div>
           </div>
         </div>
 
@@ -73,38 +89,113 @@
             <div class="preset-row">
               <button class="preset-chip" type="button" data-mb="8">8 MB (Discord)</button>
               <button class="preset-chip" type="button" data-mb="10">10 MB (GitHub)</button>
+              <button class="preset-chip" type="button" data-mb="16">16 MB (WhatsApp)</button>
               <button class="preset-chip" type="button" data-mb="25">25 MB (Email)</button>
             </div>
-            <input id="vtTargetMb" type="number" min="1" max="500" step="1" value="10">
+            <input id="vtTargetMb" type="number" min="0.5" max="500" step="0.5" value="10">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtMaxHeight">Max Resolution</label>
+                <select id="vtMaxHeight">
+                  <option value="720" selected>720p (Free Max)</option>
+                  <option value="480">480p (Compact)</option>
+                  <option value="360">360p (Long Clips)</option>
+                  <option value="1080" data-pro-option>1080p HD (Pro)</option>
+                  <option value="2160" data-pro-option>4K UHD (Pro)</option>
+                  <option value="0" data-pro-option>Original Size (Pro)</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <label class="checkbox-row" for="vtIncludeAudio">
+                  <input id="vtIncludeAudio" type="checkbox" checked>
+                  Include audio
+                </label>
+                <label class="checkbox-row" for="vtTwoPass">
+                  <input id="vtTwoPass" type="checkbox">
+                  2-Pass Exact MB <span class="pro-tag">PRO</span>
+                </label>
+              </div>
+            </div>
           </div>
 
-          <div class="field two-col" data-panel="trim" style="display:none;">
-            <div class="field">
-              <label for="vtTrimStart">Start (sec)</label>
-              <input id="vtTrimStart" type="number" min="0" step="0.1" value="0">
+          <div class="field" data-panel="trim" style="display:none;">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtTrimStart">Start (sec)</label>
+                <input id="vtTrimStart" type="number" min="0" step="0.1" value="0">
+              </div>
+              <div class="field">
+                <label for="vtTrimEnd">End (sec)</label>
+                <input id="vtTrimEnd" type="number" min="0.2" step="0.1" value="3">
+              </div>
             </div>
-            <div class="field">
-              <label for="vtTrimEnd">End (sec)</label>
-              <input id="vtTrimEnd" type="number" min="0.2" step="0.1" value="3">
+            <div class="trim-actions">
+              <button class="btn btn-sm" type="button" id="vtSetStartBtn">Set Start from Playhead</button>
+              <button class="btn btn-sm" type="button" id="vtSetEndBtn">Set End from Playhead</button>
             </div>
+            <label class="checkbox-row" for="vtTrimReencode">
+              <input id="vtTrimReencode" type="checkbox">
+              Frame-accurate MP4 re-encode (slower than stream copy)
+            </label>
           </div>
 
-          <div class="field two-col" data-panel="gif" style="display:none;">
+          <div class="field two-col" data-panel="convert" style="display:none;">
             <div class="field">
-              <label for="vtGifFps">Frame Rate</label>
-              <select id="vtGifFps">
-                <option value="10">10 fps (Smallest)</option>
-                <option value="12" selected>12 fps (Balanced)</option>
-                <option value="15">15 fps (Smooth)</option>
+              <label for="vtConvertFormat">Output Format</label>
+              <select id="vtConvertFormat">
+                <option value="mp4" selected>MP4 (H.264 + AAC)</option>
+                <option value="webm">WebM (VP8 + Vorbis)</option>
               </select>
             </div>
             <div class="field">
-              <label for="vtGifWidth">Width (px)</label>
-              <select id="vtGifWidth">
-                <option value="480" selected>480 px</option>
-                <option value="640">640 px</option>
-                <option value="720">720 px</option>
+              <label for="vtConvertQuality">Quality Preset</label>
+              <select id="vtConvertQuality">
+                <option value="balanced" selected>Balanced (Recommended)</option>
+                <option value="high">High Clarity</option>
+                <option value="small">Compact File</option>
               </select>
+            </div>
+          </div>
+
+          <div class="field" data-panel="gif" style="display:none;">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtGifFps">Frame Rate</label>
+                <select id="vtGifFps">
+                  <option value="10">10 fps (Smallest)</option>
+                  <option value="12" selected>12 fps (Balanced)</option>
+                  <option value="15">15 fps (Smooth)</option>
+                  <option value="20" data-pro-option>20 fps (Pro)</option>
+                  <option value="24" data-pro-option>24 fps (Pro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vtGifWidth">Width (px)</label>
+                <select id="vtGifWidth">
+                  <option value="480" selected>480 px</option>
+                  <option value="640">640 px</option>
+                  <option value="720">720 px</option>
+                  <option value="960" data-pro-option>960 px HD (Pro)</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="vtGifDither">Dithering <span class="pro-tag">PRO</span></label>
+                <select id="vtGifDither">
+                  <option value="bayer" selected>Bayer (Free Default)</option>
+                  <option value="sierra2_4a" data-pro-option>Sierra2_4a (Pro)</option>
+                  <option value="floyd_steinberg" data-pro-option>Floyd-Steinberg (Pro)</option>
+                  <option value="none" data-pro-option>Sharp UI / None (Pro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vtGifPaletteMode">Palette Mode <span class="pro-tag">PRO</span></label>
+                <select id="vtGifPaletteMode">
+                  <option value="diff" selected>Diff Motion (Free)</option>
+                  <option value="full" data-pro-option>Full Frame (Pro)</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -112,13 +203,15 @@
             <label for="vtAudioMode">Audio Action</label>
             <select id="vtAudioMode">
               <option value="mute" selected>Remove Audio Track (Instant Stream Copy)</option>
-              <option value="mp3">Extract Audio as MP3</option>
+              <option value="mp3">Extract Audio as MP3 (VBR)</option>
             </select>
           </div>
 
           <div class="estimate-box" id="vtEstimateBox">
             Load a video or click 'Load 3s Sample Video' to preview bitrate &amp; size estimates.
           </div>
+
+          <div class="pro-hint" id="vtProHint" role="status"></div>
 
           <div class="progress-wrap" id="vtProgressWrap">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="vtProgressFill"></div></div>
@@ -131,10 +224,117 @@
       </div>
     </section>
 
-    <section class="seo-section" aria-label="Features and FAQ">
-      <article class="info-card"><h2>Why Zero-Upload Matters</h2><p>Traditional online converters upload your private screen recordings or client footage to remote servers. VidTrim WASM runs FFmpeg directly inside your browser tab.</p></article>
-<article class="info-card"><h2>Exact Target-MB Compression</h2><p>Pick 8 MB (Discord), 10 MB (GitHub PRs), 25 MB (Email), or enter any custom size. We calculate the exact video bitrate from your clip's duration.</p></article>
-<article class="info-card"><h2>Free vs. Pro ($15 One-Time)</h2><p>Free single-file 720p processing is always free with no signup. Pro unlocks 4K/60fps, batch queues, two-pass exact-MB targeting, and custom GIF palettes.</p></article>
+    <section class="seo-section" aria-label="Core Benefits">
+      <article class="info-card"><h2>Why Zero-Upload Processing Matters</h2><p>Cloud video tools require uploading unreleased product demos, bug reproductions, and client recordings to third-party servers. VidTrim WASM runs compiled FFmpeg directly inside a local browser Web Worker, keeping your footage entirely in memory on your own CPU.</p></article>
+      <article class="info-card"><h2>Deterministic Target-MB Bitrate Math</h2><p>Instead of guessing quality percentages and repeating exports, enter your exact file ceiling in MB. VidTrim reads your clip duration, reserves safe container and audio overhead, and calculates H.264 target, maxrate, and VBV buffer sizes automatically.</p></article>
+      <article class="info-card"><h2>Free Single-File Tools + $15 Lifetime Pro</h2><p>Every core workflow—720p target-MB compression, stream-copy trimming, MOV/WebM conversion, palette-optimized GIFs, and audio removal—is free with zero watermarks or accounts. A $15 one-time Pro Pass unlocks 4K/Original exports, 2-pass bitrate locking, batch queues, and advanced GIF dithering.</p></article>
+    </section>
+
+    <section class="guide-section" aria-label="Platform Video Upload Limits &amp; Recommended Presets">
+      <h2>Platform Video Upload Limits &amp; Recommended Presets</h2>
+      <p class="guide-intro">Use these verified upload ceilings to choose the right target MB and resolution before sharing recordings across engineering, chat, or email tools.</p>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Platform / Channel</th><th>Max File Ceiling</th><th>Recommended Target</th><th>Best Mode / Codec</th></tr></thead>
+          <tbody>
+            <tr><td>Discord (Free Tier)</td><td>10 MB (historically 8 MB)</td><td>8 MB preset</td><td>Compress → H.264 MP4 (720p / 480p)</td></tr>
+            <tr><td>GitHub Issues &amp; PRs</td><td>10 MB (Free accounts)</td><td>9–10 MB preset</td><td>Compress MP4 or Palette GIF</td></tr>
+            <tr><td>WhatsApp Video / Doc</td><td>16 MB media limit</td><td>14–16 MB preset</td><td>Compress → H.264 + AAC MP4</td></tr>
+            <tr><td>Gmail &amp; Outlook Email</td><td>25 MB / 20 MB (with Base64)</td><td>16–20 MB preset</td><td>Compress → MP4 (+faststart)</td></tr>
+            <tr><td>Slack / Notion / Jira</td><td>100 MB+ (slow previews)</td><td>10–25 MB preset</td><td>Trim dead air + Compress 720p</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">Step 1</span>
+          <h3>Drop or Generate a Clip</h3>
+          <p>Select any MP4, WebM, MOV, or MKV from disk—or click Load 3s Sample Video to test locally right away.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 2</span>
+          <h3>Pick a Platform Preset</h3>
+          <p>Choose 8 MB, 10 MB, 16 MB, or 25 MB, or switch tabs to Trim, Convert MOV/WebM, Make GIF, or Mute/Extract MP3.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 3</span>
+          <h3>Process &amp; Preview Output</h3>
+          <p>Run FFmpeg.wasm inside your browser tab, inspect exact output byte savings, preview playback, and download instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section faq-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does VidTrim WASM ever upload my video to a server?</summary>
+          <p>No. All static HTML, JavaScript, and WebAssembly files load into your browser, and your video file is mounted directly from disk inside an isolated Web Worker. Zero bytes of media leave your device.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does VidTrim target ~7,600 kbps-seconds per MB instead of 8,000?</summary>
+          <p>MP4 container headers, keyframe spikes, and AAC audio framing add overhead. Leaving a small safety margin ensures a 10 MB preset reliably lands under 10,000,000 bytes (and 10 MiB) on the first pass.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How large a file can FFmpeg.wasm handle in a browser?</summary>
+          <p>Fast stream-copy trimming and muting use zero-copy WORKERFS mounts and finish in seconds even on multi-hundred-megabyte clips. Full re-encoding of very large (&gt;250 MB) files can hit browser WASM memory caps, so trimming dead air first is recommended.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What does the $15 one-time Pro Pass unlock?</summary>
+          <p>Pro unlocks 1080p, 4K, and original-resolution exports, two-pass exact-MB encoding for tight bitrate budgets, multi-file sequential batch processing, and custom GIF palette/dithering controls with no recurring subscription.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guide-section tools-hub" aria-label="All Zero-Upload Browser Tools">
+      <h2>All Zero-Upload Browser Tools</h2>
+      <p class="guide-intro">Switch directly to the preset or converter matching your target platform—every tool runs 100% client-side with zero uploads.</p>
+      <div class="tools-grid">
+        <a class="tool-link-card current" href="./">
+          <strong>Video Studio Home</strong>
+          <span>Compress, trim, convert &amp; mute locally</span>
+        </a>
+        <a class="tool-link-card" href="./compress-video-to-10mb/">
+          <strong>Compress to 10MB</strong>
+          <span>Hit GitHub PR &amp; issue 10MB ceilings</span>
+        </a>
+        <a class="tool-link-card" href="./compress-video-for-discord/">
+          <strong>Compress for Discord</strong>
+          <span>Fit 8MB &amp; 10MB Nitro-free upload limits</span>
+        </a>
+        <a class="tool-link-card" href="./compress-video-for-email/">
+          <strong>Compress for Email</strong>
+          <span>Stay safely under 25MB Gmail &amp; 20MB Outlook caps</span>
+        </a>
+        <a class="tool-link-card" href="./compress-video-for-whatsapp/">
+          <strong>Compress for WhatsApp</strong>
+          <span>Hit WhatsApp's 16MB native video ceiling</span>
+        </a>
+        <a class="tool-link-card" href="./trim-mp4-in-browser/">
+          <strong>Trim MP4</strong>
+          <span>Cut start/end clips with instant stream copy</span>
+        </a>
+        <a class="tool-link-card" href="./mov-to-mp4-in-browser/">
+          <strong>MOV to MP4</strong>
+          <span>Convert Apple MOV recordings to universal MP4</span>
+        </a>
+        <a class="tool-link-card" href="./webm-to-mp4-in-browser/">
+          <strong>WebM to MP4</strong>
+          <span>Convert Chrome/Loom WebM recordings to MP4</span>
+        </a>
+        <a class="tool-link-card" href="./video-to-gif/">
+          <strong>Video to GIF</strong>
+          <span>Two-stage palettegen + Lanczos GIFs for docs</span>
+        </a>
+        <a class="tool-link-card" href="./remove-audio-from-video/">
+          <strong>Mute Video</strong>
+          <span>Strip audio losslessly with instant stream copy</span>
+        </a>
+        <a class="tool-link-card" href="./extract-audio-from-video/">
+          <strong>Extract MP3</strong>
+          <span>Extract crisp VBR MP3 audio locally</span>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -142,6 +342,8 @@
     <div class="container footer-row">
       <span>VidTrim WASM · 100% Client-Side FFmpeg.wasm · Zero Server Uploads</span>
       <span>
+        <a href="./compress-video-for-discord/">Discord 8MB</a> ·
+        <a href="./compress-video-for-email/">Email 20MB</a> ·
         <a href="./privacy/">Privacy</a> ·
         <a href="./terms/">Terms</a>
       </span>
@@ -153,21 +355,34 @@
       <h2 id="vtProTitle">VidTrim WASM Pro — $15 One-Time</h2>
       <p>Upgrade once for local power workflows with zero recurring subscription:</p>
       <ul>
-        <li>4K / 60fps local exports (free tier supports up to 720p)</li>
-        <li>Multi-file batch processing queue</li>
-        <li>Two-pass exact-MB bitrate targeting</li>
-        <li>Custom GIF palette &amp; dithering presets</li>
+        <li>1080p, 4K &amp; Original-resolution exports (Free supports up to 720p)</li>
+        <li>Multi-file sequential batch processing queue</li>
+        <li>Two-pass exact-MB bitrate targeting for tight ceilings</li>
+        <li>High-FPS (20–24 fps), 960px &amp; Sierra/Floyd-Steinberg GIF dithering</li>
       </ul>
+      <div class="pro-active-banner" id="vtProActiveBanner"></div>
       <div class="modal-note" id="vtProNote">
         Live checkout is pending owner payment-rail activation. All free 720p single-file tools work immediately with zero signup.
       </div>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <a class="btn btn-primary" id="vtProCheckoutBtn" href="#" target="_blank" rel="noopener" style="display:none;">Get Pro Pass ($15 One-Time)</a>
+        <button class="btn" type="button" id="vtProDeactivateBtn" style="display:none;">Remove Key</button>
+      </div>
+      <form class="key-form" id="vtProKeyForm">
+        <label for="vtProKeyInput">Already purchased? Enter your Pro Pass key (saved locally in this browser):</label>
+        <div class="key-input-row">
+          <input id="vtProKeyInput" type="text" placeholder="VTP1-XXXX-XXXX-CCCC" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Activate</button>
+        </div>
+        <div class="key-feedback" id="vtProKeyFeedback" aria-live="polite"></div>
+      </form>
       <div class="btn-row" style="justify-content:flex-end;">
-        <a class="btn btn-primary" id="vtProCheckoutBtn" href="#" target="_blank" rel="noopener" style="display:none;">Continue to Checkout ($15)</a>
         <button class="btn" type="button" id="vtCloseProBtn">Close</button>
       </div>
     </div>
   </div>
 
+  <script src="./core.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+{
+  "name": "vidtrim-wasm",
+  "version": "1.1.0",
+  "private": true,
+  "description": "100% client-side FFmpeg.wasm video compressor, trimmer, converter, GIF maker, and audio extractor ($0 COGS).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/test.mjs",
+    "mint-key": "node scripts/mint-pro-key.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

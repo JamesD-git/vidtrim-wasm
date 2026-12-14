@@ -5,14 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — VidTrim WASM</title>
   <meta name="description" content="VidTrim WASM processes all video and audio files 100% locally in your browser with zero server uploads.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="canonical" href="https://jamesd-git.github.io/vidtrim-wasm/privacy/">
+  <meta property="og:title" content="Privacy Policy — VidTrim WASM">
+  <meta property="og:description" content="VidTrim WASM processes all video and audio files 100% locally in your browser with zero server uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jamesd-git.github.io/vidtrim-wasm/privacy/">
+  <meta property="og:image" content="https://jamesd-git.github.io/vidtrim-wasm/og-image.png">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-row">
       <a href="../" class="brand"><span class="brand-dot"></span>VidTrim WASM</a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Primary">
         <a href="../">Back to Studio</a>
       </nav>
     </div>
@@ -24,10 +30,21 @@
       <h2>1. Zero Media Uploads</h2>
       <p>All video trimming, compression, GIF conversion, and audio removal run locally inside your browser using WebAssembly (FFmpeg.wasm). Your media files are never uploaded to or stored on our servers.</p>
     </div>
-    <div class="info-card">
+    <div class="info-card" style="margin-bottom:16px;">
       <h2>2. Static Hosting &amp; Payments</h2>
       <p>This site is served as static HTML/CSS/JS. When Pro checkout is enabled, payment processing is handled by a third-party Merchant-of-Record / payment processor.</p>
     </div>
   </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>VidTrim WASM · 100% Client-Side FFmpeg.wasm · Zero Server Uploads</span>
+      <span>
+        <a href="../compress-video-for-discord/">Discord 8MB</a> ·
+        <a href="../compress-video-for-email/">Email 20MB</a> ·
+        <a href="../privacy/">Privacy</a> ·
+        <a href="../terms/">Terms</a>
+      </span>
+    </div>
+  </footer>
 </body>
 </html>

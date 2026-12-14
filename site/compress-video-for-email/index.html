@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compress Video for Email (25MB Gmail &amp; 20MB Outlook) — VidTrim WASM</title>
+  <meta name="description" content="Shrink client reviews, screen demos, and phone videos under Gmail's 25MB and Outlook's 20MB attachment ceiling locally with zero cloud uploads.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="canonical" href="https://jamesd-git.github.io/vidtrim-wasm/compress-video-for-email/">
+  <meta property="og:title" content="Compress Video for Email (25MB Gmail &amp; 20MB Outlook) — VidTrim WASM">
+  <meta property="og:description" content="Shrink client reviews, screen demos, and phone videos under Gmail's 25MB and Outlook's 20MB attachment ceiling locally with zero cloud uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jamesd-git.github.io/vidtrim-wasm/compress-video-for-email/">
+  <meta property="og:image" content="https://jamesd-git.github.io/vidtrim-wasm/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compress Video for Email (25MB Gmail &amp; 20MB Outlook) — VidTrim WASM">
+  <meta name="twitter:description" content="Shrink client reviews, screen demos, and phone videos under Gmail's 25MB and Outlook's 20MB attachment ceiling locally with zero cloud uploads.">
+  <meta name="twitter:image" content="https://jamesd-git.github.io/vidtrim-wasm/og-image.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"VidTrim WASM","applicationCategory":"MultimediaApplication","operatingSystem":"Web Browser","url":"https://jamesd-git.github.io/vidtrim-wasm/compress-video-for-email/","image":"https://jamesd-git.github.io/vidtrim-wasm/og-image.png","description":"Shrink client reviews, screen demos, and phone videos under Gmail's 25MB and Outlook's 20MB attachment ceiling locally with zero cloud uploads.","featureList":["100% client-side FFmpeg.wasm processing with zero uploads","Compress MP4/MOV/WebM to 8MB, 10MB, 16MB, or 25MB","Instant stream-copy trimming and audio removal","Convert MOV and WebM to H.264 MP4 locally","Two-stage palettegen/paletteuse GIF export","Extract audio track to VBR MP3"],"offers":[{"@type":"Offer","name":"Free Browser Studio (720p single-file)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"VidTrim WASM Pro Pass (4K, 2-Pass, Batch)","price":"15","priceCurrency":"USD"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Gmail turn my 24 MB video into a Google Drive link?","acceptedAnswer":{"@type":"Answer","text":"When Base64 attachment encoding pushes total message payload over 25 MB, Gmail falls back to Drive links. Compressing below 18 MB keeps your video as a direct email attachment."}},{"@type":"Question","name":"Is 16 MB or 20 MB better when emailing clients?","acceptedAnswer":{"@type":"Answer","text":"Use 16 MB when emailing corporate domains running Microsoft Exchange or custom spam gateways, since many enforce strict 20 MB encoded limits."}},{"@type":"Question","name":"Does compressing a vertical iPhone MOV rotate it sideways?","acceptedAnswer":{"@type":"Answer","text":"No. FFmpeg.wasm respects container display rotation metadata during H.264 transcoding so vertical clips remain upright."}},{"@type":"Question","name":"Can I batch-compress multiple email clips at once?","acceptedAnswer":{"@type":"Answer","text":"Yes—activating the $15 one-time Pro Pass enables multi-file sequential batch processing so you can shrink an entire folder of clips in one pass."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VidTrim WASM","item":"https://jamesd-git.github.io/vidtrim-wasm/"},{"@type":"ListItem","position":2,"name":"Compress for Email","item":"https://jamesd-git.github.io/vidtrim-wasm/compress-video-for-email/"}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="../" class="brand"><span class="brand-dot"></span>VidTrim WASM</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../" class="active">Compress</a>
+        <a href="../compress-video-to-10mb/">10MB Preset</a>
+        <a href="../trim-mp4-in-browser/">Trim MP4</a>
+        <a href="../mov-to-mp4-in-browser/">MOV → MP4</a>
+        <a href="../video-to-gif/">Video to GIF</a>
+        <a href="../remove-audio-from-video/">Mute / MP3</a>
+        <button class="btn btn-pro nav-pro-btn" type="button" data-open-pro>Pro ($15)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Email Attachment 20MB / 25MB Preset</div>
+      <h1>Compress Video for Email Attachments Privately</h1>
+      <p class="hero-sub">Stay under Outlook's 20 MB and Gmail's 25 MB attachment limits—including MIME Base64 overhead—without uploading private client footage.</p>
+    </section>
+
+    <section class="studio-card" id="vidtrim-app" data-default-mode="compress" data-default-mb="20" data-default-audio="mute" data-default-convert="mp4" aria-label="VidTrim Browser Studio">
+      <div class="mode-tabs" role="tablist" aria-label="Processing modes">
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="compress">Compress to MB</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="trim">Trim Clip</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="convert">Convert MP4 / WebM</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="gif">Video → GIF</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="audio">Mute / Extract MP3</button>
+      </div>
+
+      <div class="studio-grid">
+        <div>
+          <div class="dropzone" id="vtDropzone">
+            <p>Drop MP4, WebM, MOV, or MKV files here — processed 100% locally in your browser.</p>
+            <div class="btn-row">
+              <label class="btn btn-primary" for="vtFileInput">Choose Video File</label>
+              <input id="vtFileInput" type="file" accept="video/*" multiple hidden>
+              <button class="btn" type="button" id="vtSampleBtn">Load 3s Sample Video</button>
+            </div>
+          </div>
+
+          <div class="preview-box" id="vtPreviewBox">
+            <video id="vtPreviewVideo" controls playsinline muted></video>
+            <div class="file-meta" id="vtFileMeta"></div>
+          </div>
+
+          <div class="batch-wrap" id="vtBatchWrap" style="display:none;">
+            <div class="batch-title">Pro Batch Queue</div>
+            <ul class="batch-list" id="vtBatchList"></ul>
+          </div>
+
+          <div class="output-box" id="vtOutputBox">
+            <div class="file-meta" id="vtOutputMeta" style="margin-top:0; margin-bottom:8px; color:#a7f3d0;"></div>
+            <div class="savings-badge ok" id="vtOutputSavings"></div>
+            <div class="output-preview" id="vtOutputPreview"></div>
+            <a class="btn btn-primary" id="vtDownloadBtn" download>Download Processed File</a>
+            <div class="batch-downloads" id="vtBatchDownloads"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Export Settings</h2>
+
+          <div class="field" data-panel="compress">
+            <label for="vtTargetMb">Target File Size (MB)</label>
+            <div class="preset-row">
+              <button class="preset-chip" type="button" data-mb="20">20 MB (Outlook Safe)</button>
+              <button class="preset-chip" type="button" data-mb="25">25 MB (Gmail Max)</button>
+              <button class="preset-chip" type="button" data-mb="16">16 MB (Universal Safe)</button>
+            </div>
+            <input id="vtTargetMb" type="number" min="0.5" max="500" step="0.5" value="20">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtMaxHeight">Max Resolution</label>
+                <select id="vtMaxHeight">
+                  <option value="720" selected>720p (Free Max)</option>
+                  <option value="480">480p (Compact)</option>
+                  <option value="360">360p (Long Clips)</option>
+                  <option value="1080" data-pro-option>1080p HD (Pro)</option>
+                  <option value="2160" data-pro-option>4K UHD (Pro)</option>
+                  <option value="0" data-pro-option>Original Size (Pro)</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <label class="checkbox-row" for="vtIncludeAudio">
+                  <input id="vtIncludeAudio" type="checkbox" checked>
+                  Include audio
+                </label>
+                <label class="checkbox-row" for="vtTwoPass">
+                  <input id="vtTwoPass" type="checkbox">
+                  2-Pass Exact MB <span class="pro-tag">PRO</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" data-panel="trim" style="display:none;">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtTrimStart">Start (sec)</label>
+                <input id="vtTrimStart" type="number" min="0" step="0.1" value="0">
+              </div>
+              <div class="field">
+                <label for="vtTrimEnd">End (sec)</label>
+                <input id="vtTrimEnd" type="number" min="0.2" step="0.1" value="3">
+              </div>
+            </div>
+            <div class="trim-actions">
+              <button class="btn btn-sm" type="button" id="vtSetStartBtn">Set Start from Playhead</button>
+              <button class="btn btn-sm" type="button" id="vtSetEndBtn">Set End from Playhead</button>
+            </div>
+            <label class="checkbox-row" for="vtTrimReencode">
+              <input id="vtTrimReencode" type="checkbox">
+              Frame-accurate MP4 re-encode (slower than stream copy)
+            </label>
+          </div>
+
+          <div class="field two-col" data-panel="convert" style="display:none;">
+            <div class="field">
+              <label for="vtConvertFormat">Output Format</label>
+              <select id="vtConvertFormat">
+                <option value="mp4" selected>MP4 (H.264 + AAC)</option>
+                <option value="webm">WebM (VP8 + Vorbis)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vtConvertQuality">Quality Preset</label>
+              <select id="vtConvertQuality">
+                <option value="balanced" selected>Balanced (Recommended)</option>
+                <option value="high">High Clarity</option>
+                <option value="small">Compact File</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" data-panel="gif" style="display:none;">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtGifFps">Frame Rate</label>
+                <select id="vtGifFps">
+                  <option value="10">10 fps (Smallest)</option>
+                  <option value="12" selected>12 fps (Balanced)</option>
+                  <option value="15">15 fps (Smooth)</option>
+                  <option value="20" data-pro-option>20 fps (Pro)</option>
+                  <option value="24" data-pro-option>24 fps (Pro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vtGifWidth">Width (px)</label>
+                <select id="vtGifWidth">
+                  <option value="480" selected>480 px</option>
+                  <option value="640">640 px</option>
+                  <option value="720">720 px</option>
+                  <option value="960" data-pro-option>960 px HD (Pro)</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="vtGifDither">Dithering <span class="pro-tag">PRO</span></label>
+                <select id="vtGifDither">
+                  <option value="bayer" selected>Bayer (Free Default)</option>
+                  <option value="sierra2_4a" data-pro-option>Sierra2_4a (Pro)</option>
+                  <option value="floyd_steinberg" data-pro-option>Floyd-Steinberg (Pro)</option>
+                  <option value="none" data-pro-option>Sharp UI / None (Pro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vtGifPaletteMode">Palette Mode <span class="pro-tag">PRO</span></label>
+                <select id="vtGifPaletteMode">
+                  <option value="diff" selected>Diff Motion (Free)</option>
+                  <option value="full" data-pro-option>Full Frame (Pro)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" data-panel="audio" style="display:none;">
+            <label for="vtAudioMode">Audio Action</label>
+            <select id="vtAudioMode">
+              <option value="mute" selected>Remove Audio Track (Instant Stream Copy)</option>
+              <option value="mp3">Extract Audio as MP3 (VBR)</option>
+            </select>
+          </div>
+
+          <div class="estimate-box" id="vtEstimateBox">
+            Load a video or click 'Load 3s Sample Video' to preview bitrate &amp; size estimates.
+          </div>
+
+          <div class="pro-hint" id="vtProHint" role="status"></div>
+
+          <div class="progress-wrap" id="vtProgressWrap">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="vtProgressFill"></div></div>
+            <div class="status-text" id="vtStatusText">Ready</div>
+          </div>
+
+          <button class="btn btn-primary" type="button" id="vtRunBtn" disabled>Process Video Locally</button>
+          <button class="btn btn-pro" type="button" data-open-pro>Unlock 4K, Batch &amp; 2-Pass Exact MB ($15 Pro)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-section" aria-label="Core Benefits">
+      <article class="info-card"><h2>Why Email Attachment Limits Feel Smaller Than 25 MB</h2><p>Email servers encode binary attachments using MIME Base64, inflating a file's transmitted byte weight by roughly 33%. A 20 MB video becomes ~26.6 MB on the wire, which bounces on many Exchange and corporate SMTP relays. Targeting 16–18 MB ensures smooth delivery across both Gmail and Outlook.</p></article>
+      <article class="info-card"><h2>Confidential Client &amp; HR Footage Stays Offline</h2><p>Legal walkthroughs, HR interviews, and internal product previews shouldn't sit on ad-supported video upload sites. Because VidTrim runs inside your browser tab, corporate IT and privacy rules remain intact.</p></article>
+      <article class="info-card"><h2>Clean Cross-Platform H.264 MP4 Output</h2><p>Recipients on iPhone Mail, Outlook desktop, and Gmail web can all preview standard H.264 + AAC MP4 attachments without installing VLC or codec packs.</p></article>
+    </section>
+
+    <section class="guide-section" aria-label="Email Provider Attachment Ceilings &amp; Base64 Safety Targets">
+      <h2>Email Provider Attachment Ceilings &amp; Base64 Safety Targets</h2>
+      <p class="guide-intro">Because SMTP MIME Base64 adds ~33% encoding bloat, pick a VidTrim target slightly below your recipient's advertised limit.</p>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Email Provider</th><th>Advertised Attachment Cap</th><th>Safe Video Size (Pre-Base64)</th><th>Recommended VidTrim Preset</th></tr></thead>
+          <tbody>
+            <tr><td>Gmail (Web &amp; Workspace)</td><td>25 MB total message</td><td>~18.5 MB file</td><td>16 MB or 20 MB</td></tr>
+            <tr><td>Microsoft Outlook / Exchange</td><td>20 MB default</td><td>~15.0 MB file</td><td>16 MB preset</td></tr>
+            <tr><td>Apple Mail (non-Mail Drop)</td><td>20 MB typical ISP</td><td>~15.0 MB file</td><td>16 MB preset</td></tr>
+            <tr><td>Yahoo Mail</td><td>25 MB total</td><td>~18.5 MB file</td><td>20 MB preset</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">Step 1</span>
+          <h3>Select Your Video Locally</h3>
+          <p>Drop an iPhone MOV, webcam recording, or desktop MP4 into the studio without uploading to a cloud drive.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 2</span>
+          <h3>Pick 16 MB or 20 MB</h3>
+          <p>Choose 16 MB for maximum SMTP safety across Outlook/corporate gateways, or 20–25 MB for Gmail-to-Gmail delivery.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 3</span>
+          <h3>Attach &amp; Send Confidently</h3>
+          <p>Download the fast-start MP4 and attach directly to your email draft without Google Drive permission errors.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section faq-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why does Gmail turn my 24 MB video into a Google Drive link?</summary>
+          <p>When Base64 attachment encoding pushes total message payload over 25 MB, Gmail falls back to Drive links. Compressing below 18 MB keeps your video as a direct email attachment.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is 16 MB or 20 MB better when emailing clients?</summary>
+          <p>Use 16 MB when emailing corporate domains running Microsoft Exchange or custom spam gateways, since many enforce strict 20 MB encoded limits.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does compressing a vertical iPhone MOV rotate it sideways?</summary>
+          <p>No. FFmpeg.wasm respects container display rotation metadata during H.264 transcoding so vertical clips remain upright.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I batch-compress multiple email clips at once?</summary>
+          <p>Yes—activating the $15 one-time Pro Pass enables multi-file sequential batch processing so you can shrink an entire folder of clips in one pass.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guide-section tools-hub" aria-label="All Zero-Upload Browser Tools">
+      <h2>All Zero-Upload Browser Tools</h2>
+      <p class="guide-intro">Switch directly to the preset or converter matching your target platform—every tool runs 100% client-side with zero uploads.</p>
+      <div class="tools-grid">
+        <a class="tool-link-card" href="../">
+          <strong>Video Studio Home</strong>
+          <span>Compress, trim, convert &amp; mute locally</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-to-10mb/">
+          <strong>Compress to 10MB</strong>
+          <span>Hit GitHub PR &amp; issue 10MB ceilings</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-for-discord/">
+          <strong>Compress for Discord</strong>
+          <span>Fit 8MB &amp; 10MB Nitro-free upload limits</span>
+        </a>
+        <a class="tool-link-card current" href="../compress-video-for-email/">
+          <strong>Compress for Email</strong>
+          <span>Stay safely under 25MB Gmail &amp; 20MB Outlook caps</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-for-whatsapp/">
+          <strong>Compress for WhatsApp</strong>
+          <span>Hit WhatsApp's 16MB native video ceiling</span>
+        </a>
+        <a class="tool-link-card" href="../trim-mp4-in-browser/">
+          <strong>Trim MP4</strong>
+          <span>Cut start/end clips with instant stream copy</span>
+        </a>
+        <a class="tool-link-card" href="../mov-to-mp4-in-browser/">
+          <strong>MOV to MP4</strong>
+          <span>Convert Apple MOV recordings to universal MP4</span>
+        </a>
+        <a class="tool-link-card" href="../webm-to-mp4-in-browser/">
+          <strong>WebM to MP4</strong>
+          <span>Convert Chrome/Loom WebM recordings to MP4</span>
+        </a>
+        <a class="tool-link-card" href="../video-to-gif/">
+          <strong>Video to GIF</strong>
+          <span>Two-stage palettegen + Lanczos GIFs for docs</span>
+        </a>
+        <a class="tool-link-card" href="../remove-audio-from-video/">
+          <strong>Mute Video</strong>
+          <span>Strip audio losslessly with instant stream copy</span>
+        </a>
+        <a class="tool-link-card" href="../extract-audio-from-video/">
+          <strong>Extract MP3</strong>
+          <span>Extract crisp VBR MP3 audio locally</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>VidTrim WASM · 100% Client-Side FFmpeg.wasm · Zero Server Uploads</span>
+      <span>
+        <a href="../compress-video-for-discord/">Discord 8MB</a> ·
+        <a href="../compress-video-for-email/">Email 20MB</a> ·
+        <a href="../privacy/">Privacy</a> ·
+        <a href="../terms/">Terms</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="vtProModal" role="dialog" aria-modal="true" aria-labelledby="vtProTitle">
+    <div class="modal-card">
+      <h2 id="vtProTitle">VidTrim WASM Pro — $15 One-Time</h2>
+      <p>Upgrade once for local power workflows with zero recurring subscription:</p>
+      <ul>
+        <li>1080p, 4K &amp; Original-resolution exports (Free supports up to 720p)</li>
+        <li>Multi-file sequential batch processing queue</li>
+        <li>Two-pass exact-MB bitrate targeting for tight ceilings</li>
+        <li>High-FPS (20–24 fps), 960px &amp; Sierra/Floyd-Steinberg GIF dithering</li>
+      </ul>
+      <div class="pro-active-banner" id="vtProActiveBanner"></div>
+      <div class="modal-note" id="vtProNote">
+        Live checkout is pending owner payment-rail activation. All free 720p single-file tools work immediately with zero signup.
+      </div>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <a class="btn btn-primary" id="vtProCheckoutBtn" href="#" target="_blank" rel="noopener" style="display:none;">Get Pro Pass ($15 One-Time)</a>
+        <button class="btn" type="button" id="vtProDeactivateBtn" style="display:none;">Remove Key</button>
+      </div>
+      <form class="key-form" id="vtProKeyForm">
+        <label for="vtProKeyInput">Already purchased? Enter your Pro Pass key (saved locally in this browser):</label>
+        <div class="key-input-row">
+          <input id="vtProKeyInput" type="text" placeholder="VTP1-XXXX-XXXX-CCCC" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Activate</button>
+        </div>
+        <div class="key-feedback" id="vtProKeyFeedback" aria-live="polite"></div>
+      </form>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn" type="button" id="vtCloseProBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../core.js"></script>
+  <script src="../app.js"></script>
+</body>
+</html>

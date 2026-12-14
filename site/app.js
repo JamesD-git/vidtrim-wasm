@@ -2,8 +2,14 @@
 (function () {
   "use strict";
 
-  // Owner-approved Stripe Payment Link (shared from AutoBidness A / ClipLocal).
-  const PRO_CHECKOUT_URL = "https://buy.stripe.com/8x25kC5YHemrgNLfIA9Zm1F";
+  const Core = window.VidTrimCore;
+  if (!Core) {
+    console.error("VidTrimCore missing: ensure core.js loads before app.js");
+    return;
+  }
+
+  const PRO_CHECKOUT_URL = Core.PRO_CHECKOUT_URL;
+  const PRO_STORAGE_KEY = "vidtrim_pro_key";
 
   const APP_BASE_URL = (document.currentScript && document.currentScript.src)
     ? new URL("./", document.currentScript.src).href
@@ -19,13 +25,22 @@
 
   const defaultMode = root.dataset.defaultMode || "compress";
   const defaultPresetMb = parseFloat(root.dataset.defaultMb || "10");
+  const defaultAudio = root.dataset.defaultAudio || "mute";
+  const defaultConvert = root.dataset.defaultConvert || "mp4";
 
   let activeMode = defaultMode;
   let currentFile = null;
+  let batchFiles = [];
   let currentDuration = 3;
   let ffmpegInstance = null;
   let ffmpegLoading = false;
-  let outputUrl = null;
+  let previewUrl = null;
+  let outputUrls = [];
+  let isProActive = false;
+  let activeProKey = "";
+  let activeLogCollector = null;
+  let currentStepIndex = 0;
+  let totalStepCount = 1;
 
   const modeTabs = Array.from(root.querySelectorAll("[data-mode]"));
   const modePanels = Array.from(root.querySelectorAll("[data-panel]"));
@@ -35,48 +50,183 @@
   const previewBox = document.getElementById("vtPreviewBox");
   const previewVideo = document.getElementById("vtPreviewVideo");
   const fileMeta = document.getElementById("vtFileMeta");
+  const batchWrap = document.getElementById("vtBatchWrap");
+  const batchList = document.getElementById("vtBatchList");
   const runBtn = document.getElementById("vtRunBtn");
+
+  // Compress controls
   const targetMbInput = document.getElementById("vtTargetMb");
+  const includeAudioInput = document.getElementById("vtIncludeAudio");
+  const maxHeightSelect = document.getElementById("vtMaxHeight");
+  const twoPassInput = document.getElementById("vtTwoPass");
+
+  // Trim controls
   const trimStartInput = document.getElementById("vtTrimStart");
   const trimEndInput = document.getElementById("vtTrimEnd");
+  const setStartBtn = document.getElementById("vtSetStartBtn");
+  const setEndBtn = document.getElementById("vtSetEndBtn");
+  const trimReencodeInput = document.getElementById("vtTrimReencode");
+
+  // Convert controls
+  const convertFormatSelect = document.getElementById("vtConvertFormat");
+  const convertQualitySelect = document.getElementById("vtConvertQuality");
+
+  // GIF controls
   const gifFpsInput = document.getElementById("vtGifFps");
   const gifWidthInput = document.getElementById("vtGifWidth");
+  const gifDitherSelect = document.getElementById("vtGifDither");
+  const gifPaletteModeSelect = document.getElementById("vtGifPaletteMode");
+
+  // Audio controls
   const audioModeSelect = document.getElementById("vtAudioMode");
+
+  // Status & output
   const estimateBox = document.getElementById("vtEstimateBox");
+  const proUpsellHint = document.getElementById("vtProHint");
   const progressWrap = document.getElementById("vtProgressWrap");
   const progressFill = document.getElementById("vtProgressFill");
   const statusText = document.getElementById("vtStatusText");
   const outputBox = document.getElementById("vtOutputBox");
   const outputMeta = document.getElementById("vtOutputMeta");
+  const outputSavings = document.getElementById("vtOutputSavings");
+  const outputPreview = document.getElementById("vtOutputPreview");
   const downloadBtn = document.getElementById("vtDownloadBtn");
+  const batchDownloads = document.getElementById("vtBatchDownloads");
+
+  // Pro Modal controls
   const proBtns = Array.from(document.querySelectorAll("[data-open-pro]"));
   const proModal = document.getElementById("vtProModal");
   const closeProBtn = document.getElementById("vtCloseProBtn");
   const proCheckoutBtn = document.getElementById("vtProCheckoutBtn");
   const proNote = document.getElementById("vtProNote");
+  const proActiveBanner = document.getElementById("vtProActiveBanner");
+  const proKeyForm = document.getElementById("vtProKeyForm");
+  const proKeyInput = document.getElementById("vtProKeyInput");
+  const proKeyFeedback = document.getElementById("vtProKeyFeedback");
+  const proDeactivateBtn = document.getElementById("vtProDeactivateBtn");
 
   if (targetMbInput && !Number.isNaN(defaultPresetMb)) {
     targetMbInput.value = String(defaultPresetMb);
   }
+  if (audioModeSelect && defaultAudio) {
+    audioModeSelect.value = defaultAudio;
+  }
+  if (convertFormatSelect && defaultConvert) {
+    convertFormatSelect.value = defaultConvert;
+  }
 
-  function formatBytes(bytes) {
-    if (!bytes) return "0 B";
-    const units = ["B", "KB", "MB", "GB"];
-    let i = 0;
-    let val = bytes;
-    while (val >= 1024 && i < units.length - 1) {
-      val /= 1024;
-      i += 1;
+  function clearOutputUrls() {
+    outputUrls.forEach((u) => {
+      try { URL.revokeObjectURL(u); } catch (_) {}
+    });
+    outputUrls = [];
+  }
+
+  function showHint(text) {
+    if (!proUpsellHint) return;
+    if (!text) {
+      proUpsellHint.textContent = "";
+      proUpsellHint.style.display = "none";
+      return;
     }
-    return val.toFixed(i === 0 ? 0 : 2) + " " + units[i];
+    proUpsellHint.textContent = text;
+    proUpsellHint.style.display = "block";
+  }
+
+  function syncProUI() {
+    proBtns.forEach((btn) => {
+      if (btn.classList.contains("nav-pro-btn")) {
+        btn.textContent = isProActive ? "Pro Active ✓" : "Pro ($15)";
+      } else if (btn.dataset.defaultLabel) {
+        btn.textContent = isProActive
+          ? "Pro Pass Active — 4K, Batch & 2-Pass Unlocked ✓"
+          : btn.dataset.defaultLabel;
+      }
+      btn.classList.toggle("is-pro-active", isProActive);
+    });
+
+    if (proActiveBanner) {
+      proActiveBanner.style.display = isProActive ? "block" : "none";
+      if (isProActive) {
+        proActiveBanner.textContent = "Pro Pass Active (" + activeProKey + ") — 4K/Original exports, 2-pass exact-MB targeting, batch queue & custom GIF dithering unlocked.";
+      }
+    }
+    if (proDeactivateBtn) {
+      proDeactivateBtn.style.display = isProActive ? "inline-flex" : "none";
+    }
+
+    // Unlock / mark Pro controls visually
+    root.querySelectorAll("[data-pro-option]").forEach((el) => {
+      if (el.tagName === "OPTION") {
+        if (!el.dataset.origText) el.dataset.origText = el.textContent;
+        el.textContent = isProActive
+          ? el.dataset.origText.replace(/\s*\(Pro\)$/, "")
+          : el.dataset.origText;
+      }
+    });
+  }
+
+  function initProState() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlKey = params.get("pro");
+      if (urlKey) {
+        const res = Core.validateProKey(urlKey);
+        if (res.valid) {
+          isProActive = true;
+          activeProKey = res.normalized;
+          try { localStorage.setItem(PRO_STORAGE_KEY, res.normalized); } catch (_) {}
+          params.delete("pro");
+          const cleanQuery = params.toString();
+          const nextUrl = window.location.pathname + (cleanQuery ? "?" + cleanQuery : "") + window.location.hash;
+          window.history.replaceState({}, "", nextUrl);
+        }
+      }
+      if (!isProActive) {
+        const saved = localStorage.getItem(PRO_STORAGE_KEY);
+        if (saved) {
+          const res = Core.validateProKey(saved);
+          if (res.valid) {
+            isProActive = true;
+            activeProKey = res.normalized;
+          } else {
+            localStorage.removeItem(PRO_STORAGE_KEY);
+          }
+        }
+      }
+    } catch (_) {}
+    syncProUI();
+  }
+
+  function enforceFreeSelectionOrHint(control, isProChoice, label) {
+    if (isProActive || !isProChoice) {
+      showHint("");
+      return false;
+    }
+    showHint(label + " requires VidTrim Pro ($15 one-time). Using Free 720p setting — click Unlock Pro to activate.");
+    return true;
   }
 
   function setMode(mode) {
     activeMode = mode;
-    modeTabs.forEach((t) => t.classList.toggle("active", t.dataset.mode === mode));
+    modeTabs.forEach((t) => {
+      const active = t.dataset.mode === mode;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
     modePanels.forEach((p) => {
       p.style.display = p.dataset.panel === mode ? "flex" : "none";
     });
+    if (runBtn) {
+      const labelMap = {
+        compress: "Compress Video Locally",
+        trim: "Trim Clip Locally",
+        convert: "Convert Video Locally",
+        gif: "Create GIF Locally",
+        audio: audioModeSelect && audioModeSelect.value === "mp3" ? "Extract MP3 Locally" : "Strip Audio Locally",
+      };
+      runBtn.textContent = labelMap[mode] || "Process Video Locally";
+    }
     updateEstimate();
   }
 
@@ -86,40 +236,118 @@
       estimateBox.textContent = "Load a video or click 'Load 3s Sample Video' to preview bitrate & size estimates.";
       return;
     }
+
     let msg = "";
     if (activeMode === "compress") {
-      const mb = Math.max(1, parseFloat(targetMbInput ? targetMbInput.value : "10") || 10);
-      const dur = Math.max(1, currentDuration || 3);
-      const totalKbps = Math.floor((mb * 8192) / dur);
-      const videoKbps = Math.max(120, totalKbps - 96);
-      msg = "Target: " + mb + " MB · Est. video bitrate: ~" + videoKbps + " kbps (96 kbps audio) over " + dur.toFixed(1) + "s";
+      const mb = Math.max(0.5, parseFloat(targetMbInput ? targetMbInput.value : "10") || 10);
+      const includeAudio = includeAudioInput ? includeAudioInput.checked : true;
+      const requestedH = maxHeightSelect ? parseInt(maxHeightSelect.value, 10) : 720;
+      const effectiveH = isProActive ? requestedH : (requestedH > 0 && requestedH <= 720 ? requestedH : 720);
+      const twoPass = isProActive && twoPassInput && twoPassInput.checked;
+      const plan = Core.calculateCompressionPlan({
+        targetMb: mb,
+        durationSec: currentDuration || 3,
+        includeAudio,
+        maxHeight: effectiveH,
+        twoPass,
+      });
+      const resLabel = effectiveH > 0 ? effectiveH + "p" : "Original";
+      const passLabel = twoPass ? " · 2-Pass" : "";
+      const audioLabel = includeAudio ? plan.audioKbps + "k AAC" : "Muted";
+      msg = "Target: " + plan.targetMb + " MB · Video ~" + plan.videoKbps + " kbps (" + audioLabel + ", " + resLabel + passLabel + ") over " + Core.formatTime(plan.durationSec);
+      if (plan.advisory) msg += " · " + plan.advisory;
     } else if (activeMode === "trim") {
-      const s = parseFloat(trimStartInput ? trimStartInput.value : "0") || 0;
-      const e = parseFloat(trimEndInput ? trimEndInput.value : String(currentDuration)) || currentDuration;
-      msg = "Trim window: " + s.toFixed(1) + "s → " + e.toFixed(1) + "s (" + Math.max(0.1, e - s).toFixed(1) + "s fast stream copy)";
+      const s = Math.max(0, parseFloat(trimStartInput ? trimStartInput.value : "0") || 0);
+      const e = Math.max(s + 0.2, parseFloat(trimEndInput ? trimEndInput.value : String(currentDuration)) || currentDuration);
+      const modeLabel = trimReencodeInput && trimReencodeInput.checked ? "frame-accurate MP4 re-encode" : "fast stream copy";
+      msg = "Trim window: " + Core.formatTime(s) + " → " + Core.formatTime(e) + " (" + Math.max(0.2, e - s).toFixed(1) + "s, " + modeLabel + ")";
+    } else if (activeMode === "convert") {
+      const fmt = convertFormatSelect ? convertFormatSelect.value : "mp4";
+      const qual = convertQualitySelect ? convertQualitySelect.value : "balanced";
+      msg = "Convert locally to " + fmt.toUpperCase() + " (" + qual + " quality preset, zero server upload).";
     } else if (activeMode === "gif") {
       const fps = gifFpsInput ? gifFpsInput.value : "12";
       const w = gifWidthInput ? gifWidthInput.value : "480";
-      msg = "GIF output: " + w + "px wide @ " + fps + " fps (palette-optimized in browser)";
+      const dither = isProActive && gifDitherSelect ? gifDitherSelect.value : "bayer";
+      msg = "GIF output: " + w + "px wide @ " + fps + " fps (2-stage palettegen + " + dither + " dither)";
     } else {
       const am = audioModeSelect ? audioModeSelect.value : "mute";
       msg = am === "mute"
         ? "Strip audio track without re-encoding video (instant stream copy)."
-        : "Extract audio track locally to MP3.";
+        : "Extract audio track locally to high-quality VBR MP3.";
     }
-    if (currentFile.size > 200 * 1024 * 1024 && activeMode !== "trim") {
-      msg += " · Large file (" + formatBytes(currentFile.size) + "): full-file re-encoding in browser WASM is slow/memory-bound — we recommend Trim Clip (fast stream copy) first.";
+
+    if (batchFiles.length > 1) {
+      msg += " · Batch Queue: " + batchFiles.length + " files queued sequentially.";
+    } else if (currentFile.size > 200 * 1024 * 1024 && activeMode !== "trim") {
+      msg += " · Large file (" + Core.formatBytes(currentFile.size) + "): full re-encoding in WASM can hit browser memory limits — consider Trim Clip first.";
     }
     estimateBox.textContent = msg;
   }
 
-  function loadFile(file) {
-    if (!file) return;
-    currentFile = file;
-    const url = URL.createObjectURL(file);
-    previewVideo.src = url;
+  function renderBatchQueue(statuses) {
+    if (!batchWrap || !batchList) return;
+    if (batchFiles.length <= 1) {
+      batchWrap.style.display = "none";
+      batchList.innerHTML = "";
+      return;
+    }
+    batchWrap.style.display = "block";
+    batchList.innerHTML = "";
+    batchFiles.forEach((f, idx) => {
+      const li = document.createElement("li");
+      li.className = "batch-item";
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = (idx + 1) + ". " + f.name + " (" + Core.formatBytes(f.size) + ")";
+      const stSpan = document.createElement("span");
+      stSpan.className = "batch-status";
+      stSpan.textContent = (statuses && statuses[idx]) ? statuses[idx] : "Queued";
+      li.appendChild(nameSpan);
+      li.appendChild(stSpan);
+      batchList.appendChild(li);
+    });
+  }
+
+  function readVideoDuration(file) {
+    return new Promise((resolve) => {
+      const tempUrl = URL.createObjectURL(file);
+      const vid = document.createElement("video");
+      vid.preload = "metadata";
+      vid.muted = true;
+      const done = (dur) => {
+        try { URL.revokeObjectURL(tempUrl); } catch (_) {}
+        resolve(Number.isFinite(dur) && dur > 0 ? dur : 3);
+      };
+      vid.onloadedmetadata = () => done(vid.duration);
+      vid.onerror = () => done(3);
+      vid.src = tempUrl;
+    });
+  }
+
+  function loadFiles(fileList) {
+    const files = Array.from(fileList || []).filter(Boolean);
+    if (!files.length) return;
+
+    if (files.length > 1 && !isProActive) {
+      batchFiles = [files[0]];
+      showHint("Multi-file batch queue requires VidTrim Pro ($15 one-time). Loaded first file (" + files[0].name + ") on Free tier.");
+    } else {
+      batchFiles = files;
+      if (files.length > 1) showHint("");
+    }
+
+    const primary = batchFiles[0];
+    currentFile = primary;
+    if (previewUrl) {
+      try { URL.revokeObjectURL(previewUrl); } catch (_) {}
+    }
+    previewUrl = URL.createObjectURL(primary);
+    previewVideo.src = previewUrl;
     previewBox.classList.add("visible");
     outputBox.classList.remove("visible");
+    clearOutputUrls();
+    if (outputPreview) outputPreview.innerHTML = "";
+    if (batchDownloads) batchDownloads.innerHTML = "";
     runBtn.disabled = false;
 
     previewVideo.onloadedmetadata = function () {
@@ -128,10 +356,11 @@
       if (trimEndInput) {
         trimEndInput.value = (currentDuration > 60 ? Math.min(currentDuration, 30) : currentDuration).toFixed(1);
       }
-      fileMeta.textContent = file.name + " · " + formatBytes(file.size) + " · " + currentDuration.toFixed(1) + "s";
+      fileMeta.textContent = primary.name + " · " + Core.formatBytes(primary.size) + " · " + Core.formatTime(currentDuration);
       updateEstimate();
     };
-    fileMeta.textContent = file.name + " · " + formatBytes(file.size);
+    fileMeta.textContent = primary.name + " · " + Core.formatBytes(primary.size);
+    renderBatchQueue();
     updateEstimate();
   }
 
@@ -177,9 +406,10 @@
       }
       requestAnimationFrame(draw);
       const sampleFile = await done;
-      loadFile(sampleFile);
+      loadFiles([sampleFile]);
     } catch (err) {
-      alert("Sample generator unavailable in this browser: " + err.message);
+      statusText.textContent = "Sample generator unavailable in this browser: " + err.message;
+      progressWrap.classList.add("visible");
     } finally {
       sampleBtn.disabled = false;
       sampleBtn.textContent = "Load 3s Sample Video";
@@ -210,14 +440,22 @@
     ffmpegLoading = true;
     try {
       statusText.textContent = "Loading FFmpeg.wasm engine (~25 MB, cached by browser)...";
-      progressFill.style.width = "12%";
+      progressFill.style.width = "10%";
       if (!window.FFmpegWASM) {
         await loadScript(FFMPEG_UMD_URL);
       }
       const { FFmpeg } = window.FFmpegWASM;
       const ffmpeg = new FFmpeg();
+      ffmpeg.on("log", ({ message }) => {
+        if (activeLogCollector && message) {
+          activeLogCollector.push(message);
+          if (activeLogCollector.length > 80) activeLogCollector.shift();
+        }
+      });
       ffmpeg.on("progress", ({ progress }) => {
-        const pct = Math.min(99, Math.max(15, Math.round((progress || 0) * 100)));
+        const clamped = Math.max(0, Math.min(1, progress || 0));
+        const span = 82 / Math.max(1, totalStepCount);
+        const pct = Math.min(99, Math.max(12, Math.round(14 + currentStepIndex * span + clamped * span)));
         progressFill.style.width = pct + "%";
         statusText.textContent = "Processing locally in browser: " + pct + "%";
       });
@@ -231,91 +469,205 @@
     }
   }
 
+  function gatherJobOptions(inPath, inputExt, durationSec) {
+    return {
+      mode: activeMode,
+      inPath,
+      inputExt,
+      durationSec,
+      isPro: isProActive,
+      targetMb: targetMbInput ? parseFloat(targetMbInput.value || "10") : 10,
+      includeAudio: includeAudioInput ? includeAudioInput.checked : true,
+      maxHeight: maxHeightSelect ? parseInt(maxHeightSelect.value, 10) : 720,
+      twoPass: Boolean(twoPassInput && twoPassInput.checked),
+      trimStart: trimStartInput ? parseFloat(trimStartInput.value || "0") : 0,
+      trimEnd: trimEndInput ? parseFloat(trimEndInput.value || String(durationSec)) : durationSec,
+      trimReencode: Boolean(trimReencodeInput && trimReencodeInput.checked),
+      convertFormat: convertFormatSelect ? convertFormatSelect.value : "mp4",
+      convertQuality: convertQualitySelect ? convertQualitySelect.value : "balanced",
+      gifFps: gifFpsInput ? gifFpsInput.value : "12",
+      gifWidth: gifWidthInput ? gifWidthInput.value : "480",
+      gifDither: gifDitherSelect ? gifDitherSelect.value : "bayer",
+      gifPaletteMode: gifPaletteModeSelect ? gifPaletteModeSelect.value : "diff",
+      audioMode: audioModeSelect ? audioModeSelect.value : "mute",
+    };
+  }
+
+  async function processSingleFile(ffmpeg, file, durationSec, batchIndex, batchTotal) {
+    let mounted = false;
+    let memfsInput = null;
+    let job = null;
+    const inputExt = Core.getExtension(file.name);
+
+    try {
+      let inPath = "";
+      try {
+        try { await ffmpeg.createDir("/input"); } catch (_) {}
+        await ffmpeg.mount("WORKERFS", { files: [file] }, "/input");
+        mounted = true;
+        inPath = "/input/" + file.name;
+      } catch (mountErr) {
+        if (file.size >= 250 * 1024 * 1024) {
+          throw new Error("Large file (" + Core.formatBytes(file.size) + ") requires WORKERFS zero-copy mount, which failed: " + (mountErr && mountErr.message ? mountErr.message : String(mountErr)));
+        }
+        memfsInput = "input." + inputExt;
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        await ffmpeg.writeFile(memfsInput, bytes);
+        inPath = memfsInput;
+      }
+
+      job = Core.buildFfmpegJobs(gatherJobOptions(inPath, inputExt, durationSec));
+      totalStepCount = job.steps.length;
+
+      for (let s = 0; s < job.steps.length; s += 1) {
+        currentStepIndex = s;
+        const step = job.steps[s];
+        const prefix = batchTotal > 1 ? "[" + (batchIndex + 1) + "/" + batchTotal + "] " : "";
+        statusText.textContent = prefix + step.label + "...";
+        activeLogCollector = [];
+        const exitCode = await ffmpeg.exec(step.args);
+        if (typeof exitCode === "number" && exitCode !== 0) {
+          throw new Error(Core.summarizeFFmpegError(activeLogCollector, exitCode));
+        }
+      }
+
+      const data = await ffmpeg.readFile(job.outName);
+      const blob = new Blob([data.buffer], { type: job.outMime });
+      const url = URL.createObjectURL(blob);
+      outputUrls.push(url);
+
+      const baseName = file.name.replace(/\.[^.]+$/, "") || "video";
+      const outExt = Core.getExtension(job.outName);
+      const downloadName = baseName + "-" + activeMode + "." + outExt;
+
+      return { blob, url, outName: downloadName, outMime: job.outMime, job };
+    } finally {
+      activeLogCollector = null;
+      if (mounted) { try { await ffmpeg.unmount("/input"); } catch (_) {} }
+      if (memfsInput) { try { await ffmpeg.deleteFile(memfsInput); } catch (_) {} }
+      if (job) {
+        try { await ffmpeg.deleteFile(job.outName); } catch (_) {}
+        for (const extra of job.cleanupFiles || []) {
+          try { await ffmpeg.deleteFile(extra); } catch (_) {}
+        }
+      }
+    }
+  }
+
+  function renderOutputPreview(url, outMime) {
+    if (!outputPreview) return;
+    outputPreview.innerHTML = "";
+    if (outMime.startsWith("image/")) {
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "Processed GIF preview";
+      outputPreview.appendChild(img);
+    } else if (outMime.startsWith("audio/")) {
+      const audio = document.createElement("audio");
+      audio.src = url;
+      audio.controls = true;
+      outputPreview.appendChild(audio);
+    } else {
+      const video = document.createElement("video");
+      video.src = url;
+      video.controls = true;
+      video.playsInline = true;
+      outputPreview.appendChild(video);
+    }
+  }
+
+  function renderSavingsBadge(inputBytes, outputBytes, job) {
+    if (!outputSavings) return;
+    const pct = inputBytes > 0 ? Math.round(((inputBytes - outputBytes) / inputBytes) * 100) : 0;
+    const pctText = pct >= 0 ? "-" + pct + "%" : "+" + Math.abs(pct) + "%";
+    let text = Core.formatBytes(inputBytes) + " → " + Core.formatBytes(outputBytes) + " (" + pctText + ")";
+    let cls = "savings-badge ok";
+
+    if (job && job.mode === "compress" && job.plan) {
+      const limitBytes = job.plan.targetMb * 1024 * 1024;
+      if (outputBytes <= limitBytes) {
+        text += " · Under " + job.plan.targetMb + " MB limit ✓";
+      } else {
+        cls = "savings-badge warn";
+        text += " · Slightly over " + job.plan.targetMb + " MB — try 2-pass or lower MB by 1";
+      }
+    }
+    outputSavings.className = cls;
+    outputSavings.textContent = text;
+  }
+
   async function runJob() {
     if (!currentFile) return;
     runBtn.disabled = true;
     progressWrap.classList.add("visible");
     outputBox.classList.remove("visible");
+    clearOutputUrls();
+    if (outputPreview) outputPreview.innerHTML = "";
+    if (batchDownloads) batchDownloads.innerHTML = "";
     progressFill.style.width = "5%";
     statusText.textContent = "Initializing local WASM worker...";
 
-    let mounted = false;
-    let memfsInput = null;
-    let outName = "vidtrim-output.mp4";
-
     try {
       const ffmpeg = await ensureFFmpeg();
-      const inputExt = (currentFile.name.split(".").pop() || "mp4").toLowerCase();
-      let inPath = "";
+      const filesToRun = batchFiles.length > 0 ? batchFiles : [currentFile];
+      const statuses = filesToRun.map(() => "Queued");
+      renderBatchQueue(statuses);
 
-      try {
-        try { await ffmpeg.createDir("/input"); } catch (_) {}
-        await ffmpeg.mount("WORKERFS", { files: [currentFile] }, "/input");
-        mounted = true;
-        inPath = "/input/" + currentFile.name;
-      } catch (mountErr) {
-        if (currentFile.size >= 250 * 1024 * 1024) {
-          throw new Error("Large file (" + formatBytes(currentFile.size) + ") requires WORKERFS zero-copy mount, which failed: " + (mountErr && mountErr.message ? mountErr.message : String(mountErr)));
-        }
-        memfsInput = "input." + inputExt;
-        const bytes = new Uint8Array(await currentFile.arrayBuffer());
-        await ffmpeg.writeFile(memfsInput, bytes);
-        inPath = memfsInput;
-      }
+      let firstResult = null;
+      let totalIn = 0;
+      let totalOut = 0;
 
-      let outMime = "video/mp4";
-      let args = [];
+      for (let i = 0; i < filesToRun.length; i += 1) {
+        const f = filesToRun[i];
+        statuses[i] = "Processing...";
+        renderBatchQueue(statuses);
 
-      if (activeMode === "compress") {
-        const mb = Math.max(1, parseFloat(targetMbInput.value || "10") || 10);
-        const dur = Math.max(1, currentDuration || 3);
-        const videoKbps = Math.max(120, Math.floor((mb * 8192) / dur) - 96);
-        args = ["-i", inPath, "-c:v", "libx264", "-b:v", videoKbps + "k", "-preset", "veryfast", "-c:a", "aac", "-b:a", "96k", outName];
-      } else if (activeMode === "trim") {
-        const s = Math.max(0, parseFloat(trimStartInput.value || "0") || 0);
-        const e = Math.max(s + 0.2, parseFloat(trimEndInput.value || String(currentDuration)) || currentDuration);
-        args = ["-ss", String(s), "-to", String(e), "-i", inPath, "-c", "copy", "-avoid_negative_ts", "make_zero", outName];
-      } else if (activeMode === "gif") {
-        outName = "vidtrim-output.gif";
-        outMime = "image/gif";
-        const fps = gifFpsInput.value || "12";
-        const width = gifWidthInput.value || "480";
-        args = ["-i", inPath, "-vf", "fps=" + fps + ",scale=" + width + ":-1:flags=lanczos", outName];
-      } else {
-        const am = audioModeSelect.value || "mute";
-        if (am === "mute") {
-          outName = "vidtrim-muted." + inputExt;
-          outMime = currentFile.type || "video/mp4";
-          args = ["-i", inPath, "-an", "-c:v", "copy", outName];
-        } else {
-          outName = "vidtrim-audio.mp3";
-          outMime = "audio/mpeg";
-          args = ["-i", inPath, "-vn", "-acodec", "libmp3lame", "-q:a", "2", outName];
+        const dur = i === 0 ? currentDuration : await readVideoDuration(f);
+        const res = await processSingleFile(ffmpeg, f, dur, i, filesToRun.length);
+        totalIn += f.size;
+        totalOut += res.blob.size;
+        statuses[i] = "Done (" + Core.formatBytes(res.blob.size) + ")";
+        renderBatchQueue(statuses);
+
+        if (!firstResult) firstResult = res;
+
+        if (filesToRun.length > 1 && batchDownloads) {
+          const item = document.createElement("div");
+          item.className = "batch-download-row";
+          const link = document.createElement("a");
+          link.className = "btn btn-primary";
+          link.href = res.url;
+          link.download = res.outName;
+          link.textContent = "Download " + res.outName + " (" + Core.formatBytes(res.blob.size) + ")";
+          item.appendChild(link);
+          batchDownloads.appendChild(item);
         }
       }
-
-      statusText.textContent = "Running FFmpeg locally (zero server upload)...";
-      await ffmpeg.exec(args);
-      const data = await ffmpeg.readFile(outName);
-      if (outputUrl) URL.revokeObjectURL(outputUrl);
-      const blob = new Blob([data.buffer], { type: outMime });
-      outputUrl = URL.createObjectURL(blob);
 
       progressFill.style.width = "100%";
-      statusText.textContent = "Done! Processed 100% locally.";
-      outputMeta.textContent =
-        outName + " · " + formatBytes(blob.size) + " (from " + formatBytes(currentFile.size) + ")";
-      downloadBtn.href = outputUrl;
-      downloadBtn.download = outName;
-      outputBox.classList.add("visible");
+      statusText.textContent = filesToRun.length > 1
+        ? "Done! Processed " + filesToRun.length + " files 100% locally."
+        : "Done! Processed 100% locally.";
+
+      if (firstResult) {
+        outputMeta.textContent = filesToRun.length > 1
+          ? filesToRun.length + " files exported locally"
+          : firstResult.outName + " · " + Core.formatBytes(firstResult.blob.size);
+        renderSavingsBadge(totalIn, totalOut, firstResult.job);
+        renderOutputPreview(firstResult.url, firstResult.outMime);
+
+        if (filesToRun.length > 1) {
+          downloadBtn.style.display = "none";
+        } else {
+          downloadBtn.style.display = "inline-flex";
+          downloadBtn.href = firstResult.url;
+          downloadBtn.download = firstResult.outName;
+        }
+        outputBox.classList.add("visible");
+      }
     } catch (err) {
       statusText.textContent = "Error: " + (err && err.message ? err.message : String(err));
     } finally {
-      if (ffmpegInstance) {
-        if (mounted) { try { await ffmpegInstance.unmount("/input"); } catch (_) {} }
-        if (memfsInput) { try { await ffmpegInstance.deleteFile(memfsInput); } catch (_) {} }
-        try { await ffmpegInstance.deleteFile(outName); } catch (_) {}
-      }
       runBtn.disabled = false;
     }
   }
@@ -324,12 +676,17 @@
     if (!proModal) return;
     if (PRO_CHECKOUT_URL) {
       proCheckoutBtn.href = PRO_CHECKOUT_URL;
-      proCheckoutBtn.style.display = "inline-flex";
+      proCheckoutBtn.style.display = isProActive ? "none" : "inline-flex";
       if (proNote) proNote.style.display = "none";
     } else {
       proCheckoutBtn.style.display = "none";
       if (proNote) proNote.style.display = "block";
     }
+    if (proKeyFeedback) {
+      proKeyFeedback.textContent = "";
+      proKeyFeedback.className = "key-feedback";
+    }
+    syncProUI();
     proModal.classList.add("open");
   }
 
@@ -337,6 +694,7 @@
     if (proModal) proModal.classList.remove("open");
   }
 
+  // Event bindings
   modeTabs.forEach((tab) => {
     tab.addEventListener("click", () => setMode(tab.dataset.mode));
   });
@@ -351,7 +709,7 @@
 
   if (fileInput) {
     fileInput.addEventListener("change", (e) => {
-      if (e.target.files && e.target.files[0]) loadFile(e.target.files[0]);
+      if (e.target.files && e.target.files.length) loadFiles(e.target.files);
     });
   }
 
@@ -361,21 +719,154 @@
     dropzone.addEventListener("drop", (e) => {
       e.preventDefault();
       dropzone.classList.remove("dragover");
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+      if (e.dataTransfer.files && e.dataTransfer.files.length) loadFiles(e.dataTransfer.files);
     });
+  }
+
+  if (setStartBtn && trimStartInput) {
+    setStartBtn.addEventListener("click", () => {
+      trimStartInput.value = (previewVideo.currentTime || 0).toFixed(1);
+      updateEstimate();
+    });
+  }
+  if (setEndBtn && trimEndInput) {
+    setEndBtn.addEventListener("click", () => {
+      const t = previewVideo.currentTime > 0 ? previewVideo.currentTime : currentDuration;
+      trimEndInput.value = t.toFixed(1);
+      updateEstimate();
+    });
+  }
+
+  if (maxHeightSelect) {
+    maxHeightSelect.addEventListener("change", () => {
+      const h = parseInt(maxHeightSelect.value, 10);
+      if (enforceFreeSelectionOrHint(maxHeightSelect, h === 0 || h > 720, "1080p / 4K / Original resolution")) {
+        maxHeightSelect.value = "720";
+      }
+      updateEstimate();
+    });
+  }
+
+  if (twoPassInput) {
+    twoPassInput.addEventListener("change", () => {
+      if (enforceFreeSelectionOrHint(twoPassInput, twoPassInput.checked, "Two-pass exact-MB encoding")) {
+        twoPassInput.checked = false;
+      }
+      updateEstimate();
+    });
+  }
+
+  if (gifFpsInput) {
+    gifFpsInput.addEventListener("change", () => {
+      if (enforceFreeSelectionOrHint(gifFpsInput, parseInt(gifFpsInput.value, 10) > 15, "High-FPS (20–24 fps) GIFs")) {
+        gifFpsInput.value = "15";
+      }
+      updateEstimate();
+    });
+  }
+
+  if (gifWidthInput) {
+    gifWidthInput.addEventListener("change", () => {
+      if (enforceFreeSelectionOrHint(gifWidthInput, parseInt(gifWidthInput.value, 10) > 720, "960px HD GIFs")) {
+        gifWidthInput.value = "720";
+      }
+      updateEstimate();
+    });
+  }
+
+  if (gifDitherSelect) {
+    gifDitherSelect.addEventListener("change", () => {
+      if (enforceFreeSelectionOrHint(gifDitherSelect, gifDitherSelect.value !== "bayer", "Custom GIF dithering")) {
+        gifDitherSelect.value = "bayer";
+      }
+      updateEstimate();
+    });
+  }
+
+  if (gifPaletteModeSelect) {
+    gifPaletteModeSelect.addEventListener("change", () => {
+      if (enforceFreeSelectionOrHint(gifPaletteModeSelect, gifPaletteModeSelect.value !== "diff", "Full-frame GIF palette mode")) {
+        gifPaletteModeSelect.value = "diff";
+      }
+      updateEstimate();
+    });
+  }
+
+  if (audioModeSelect) {
+    audioModeSelect.addEventListener("change", () => setMode(activeMode));
   }
 
   if (sampleBtn) sampleBtn.addEventListener("click", generateSampleVideo);
   if (runBtn) runBtn.addEventListener("click", runJob);
-  [targetMbInput, trimStartInput, trimEndInput, gifFpsInput, gifWidthInput, audioModeSelect].forEach((el) => {
+
+  [
+    targetMbInput,
+    includeAudioInput,
+    trimStartInput,
+    trimEndInput,
+    trimReencodeInput,
+    convertFormatSelect,
+    convertQualitySelect,
+    gifFpsInput,
+    gifWidthInput,
+    audioModeSelect,
+  ].forEach((el) => {
     if (el) el.addEventListener("input", updateEstimate);
   });
 
-  proBtns.forEach((b) => b.addEventListener("click", openProModal));
+  proBtns.forEach((b) => {
+    if (!b.classList.contains("nav-pro-btn")) {
+      b.dataset.defaultLabel = b.textContent.trim();
+    }
+    b.addEventListener("click", openProModal);
+  });
   if (closeProBtn) closeProBtn.addEventListener("click", closeProModal);
   if (proModal) {
     proModal.addEventListener("click", (e) => { if (e.target === proModal) closeProModal(); });
   }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && proModal && proModal.classList.contains("open")) {
+      closeProModal();
+    }
+  });
 
+  if (proKeyForm && proKeyInput) {
+    proKeyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const res = Core.validateProKey(proKeyInput.value);
+      if (res.valid) {
+        isProActive = true;
+        activeProKey = res.normalized;
+        try { localStorage.setItem(PRO_STORAGE_KEY, res.normalized); } catch (_) {}
+        proKeyInput.value = res.normalized;
+        if (proKeyFeedback) {
+          proKeyFeedback.textContent = "Pro Pass unlocked! All 4K, 2-pass, batch & custom GIF controls are active.";
+          proKeyFeedback.className = "key-feedback ok";
+        }
+        showHint("");
+        syncProUI();
+        updateEstimate();
+      } else if (proKeyFeedback) {
+        proKeyFeedback.textContent = res.reason;
+        proKeyFeedback.className = "key-feedback err";
+      }
+    });
+  }
+
+  if (proDeactivateBtn) {
+    proDeactivateBtn.addEventListener("click", () => {
+      isProActive = false;
+      activeProKey = "";
+      try { localStorage.removeItem(PRO_STORAGE_KEY); } catch (_) {}
+      if (proKeyFeedback) {
+        proKeyFeedback.textContent = "Pro key removed from this browser.";
+        proKeyFeedback.className = "key-feedback";
+      }
+      syncProUI();
+      updateEstimate();
+    });
+  }
+
+  initProState();
   setMode(defaultMode);
 })();

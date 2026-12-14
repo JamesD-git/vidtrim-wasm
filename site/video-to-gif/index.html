@@ -3,53 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Convert Screen Recording & MP4 to GIF in Browser — VidTrim WASM</title>
-  <meta name="description" content="Turn MP4 or WebM screen recordings into crisp, lightweight GIFs for READMEs, docs, and PRs—100% locally in your browser.">
+  <title>Convert Screen Recording &amp; MP4 to GIF in Browser — VidTrim WASM</title>
+  <meta name="description" content="Turn MP4, WebM, or MOV screen recordings into crisp, palette-optimized GIFs for GitHub READMEs, docs, and changelogs 100% locally.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="canonical" href="https://jamesd-git.github.io/vidtrim-wasm/video-to-gif/">
-  <meta property="og:title" content="Convert Screen Recording & MP4 to GIF in Browser — VidTrim WASM">
-  <meta property="og:description" content="Turn MP4 or WebM screen recordings into crisp, lightweight GIFs for READMEs, docs, and PRs—100% locally in your browser.">
+  <meta property="og:title" content="Convert Screen Recording &amp; MP4 to GIF in Browser — VidTrim WASM">
+  <meta property="og:description" content="Turn MP4, WebM, or MOV screen recordings into crisp, palette-optimized GIFs for GitHub READMEs, docs, and changelogs 100% locally.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jamesd-git.github.io/vidtrim-wasm/video-to-gif/">
+  <meta property="og:image" content="https://jamesd-git.github.io/vidtrim-wasm/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convert Screen Recording &amp; MP4 to GIF in Browser — VidTrim WASM">
+  <meta name="twitter:description" content="Turn MP4, WebM, or MOV screen recordings into crisp, palette-optimized GIFs for GitHub READMEs, docs, and changelogs 100% locally.">
+  <meta name="twitter:image" content="https://jamesd-git.github.io/vidtrim-wasm/og-image.png">
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "VidTrim WASM", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://jamesd-git.github.io/vidtrim-wasm/video-to-gif/", "description": "Turn MP4 or WebM screen recordings into crisp, lightweight GIFs for READMEs, docs, and PRs\u2014100% locally in your browser."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"VidTrim WASM","applicationCategory":"MultimediaApplication","operatingSystem":"Web Browser","url":"https://jamesd-git.github.io/vidtrim-wasm/video-to-gif/","image":"https://jamesd-git.github.io/vidtrim-wasm/og-image.png","description":"Turn MP4, WebM, or MOV screen recordings into crisp, palette-optimized GIFs for GitHub READMEs, docs, and changelogs 100% locally.","featureList":["100% client-side FFmpeg.wasm processing with zero uploads","Compress MP4/MOV/WebM to 8MB, 10MB, 16MB, or 25MB","Instant stream-copy trimming and audio removal","Convert MOV and WebM to H.264 MP4 locally","Two-stage palettegen/paletteuse GIF export","Extract audio track to VBR MP3"],"offers":[{"@type":"Offer","name":"Free Browser Studio (720p single-file)","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"VidTrim WASM Pro Pass (4K, 2-Pass, Batch)","price":"15","priceCurrency":"USD"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does VidTrim use stats_mode=diff on GIFs by default?","acceptedAnswer":{"@type":"Answer","text":"Screen recordings keep most of the UI static while only small regions animate. Diff palette mode prioritizes colors changing between frames, keeping buttons and text super crisp."}},{"@type":"Question","name":"How do I keep a GIF under 5 MB for documentation?","acceptedAnswer":{"@type":"Answer","text":"Keep clips to 4–8 seconds, select 480 px width and 10–12 fps. Longer clips are usually much smaller and smoother as a muted MP4 instead."}},{"@type":"Question","name":"Can I convert a WebM screen capture straight to GIF?","acceptedAnswer":{"@type":"Answer","text":"Yes—drop any .webm, .mov, or .mp4 directly into Video → GIF mode."}},{"@type":"Question","name":"Does the exported GIF loop automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes, every VidTrim GIF passes -loop 0 so it loops continuously in browsers, GitHub READMEs, and Notion."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VidTrim WASM","item":"https://jamesd-git.github.io/vidtrim-wasm/"},{"@type":"ListItem","position":2,"name":"Video to GIF","item":"https://jamesd-git.github.io/vidtrim-wasm/video-to-gif/"}]}]}</script>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-row">
       <a href="../" class="brand"><span class="brand-dot"></span>VidTrim WASM</a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="../" class="">Compress</a>
-        <a href="../compress-video-to-10mb/" class="">10MB Preset</a>
-        <a href="../trim-mp4-in-browser/" class="">Trim MP4</a>
+        <a href="../">Compress</a>
+        <a href="../compress-video-to-10mb/">10MB Preset</a>
+        <a href="../trim-mp4-in-browser/">Trim MP4</a>
+        <a href="../mov-to-mp4-in-browser/">MOV → MP4</a>
         <a href="../video-to-gif/" class="active">Video to GIF</a>
-        <a href="../remove-audio-from-video/" class="">Mute / Audio</a>
-        <button class="btn btn-pro" type="button" data-open-pro>Pro ($15)</button>
+        <a href="../remove-audio-from-video/">Mute / MP3</a>
+        <button class="btn btn-pro nav-pro-btn" type="button" data-open-pro>Pro ($15)</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">Crisp Dev & Docs GIFs</div>
-      <h1>Convert Screen Recordings & Video to GIF Locally</h1>
-      <p class="hero-sub">Create sharp, lightweight GIFs for GitHub READMEs, Notion docs, and changelogs without uploading to third-party servers.</p>
+      <div class="eyebrow">Two-Stage Palettegen + Lanczos GIF</div>
+      <h1>Convert Screen Recordings &amp; Video to GIF Locally</h1>
+      <p class="hero-sub">Create sharp, lightweight GIFs using genuine FFmpeg palettegen/paletteuse color quantization—zero server uploads.</p>
     </section>
 
-    <section class="studio-card" id="vidtrim-app" data-default-mode="gif" data-default-mb="10" aria-label="VidTrim Browser Studio">
-      <div class="mode-tabs" role="tablist">
-        <button class="mode-tab" type="button" data-mode="compress">Compress to Target MB</button>
-        <button class="mode-tab" type="button" data-mode="trim">Trim Clip</button>
-        <button class="mode-tab" type="button" data-mode="gif">Video → GIF</button>
-        <button class="mode-tab" type="button" data-mode="audio">Mute / Extract Audio</button>
+    <section class="studio-card" id="vidtrim-app" data-default-mode="gif" data-default-mb="10" data-default-audio="mute" data-default-convert="mp4" aria-label="VidTrim Browser Studio">
+      <div class="mode-tabs" role="tablist" aria-label="Processing modes">
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="compress">Compress to MB</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="trim">Trim Clip</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="convert">Convert MP4 / WebM</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="gif">Video → GIF</button>
+        <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="audio">Mute / Extract MP3</button>
       </div>
 
       <div class="studio-grid">
         <div>
           <div class="dropzone" id="vtDropzone">
-            <p>Drop an MP4, WebM, or MOV file here — processed 100% locally in your browser.</p>
+            <p>Drop MP4, WebM, MOV, or MKV files here — processed 100% locally in your browser.</p>
             <div class="btn-row">
               <label class="btn btn-primary" for="vtFileInput">Choose Video File</label>
-              <input id="vtFileInput" type="file" accept="video/*" hidden>
+              <input id="vtFileInput" type="file" accept="video/*" multiple hidden>
               <button class="btn" type="button" id="vtSampleBtn">Load 3s Sample Video</button>
             </div>
           </div>
@@ -59,9 +67,17 @@
             <div class="file-meta" id="vtFileMeta"></div>
           </div>
 
+          <div class="batch-wrap" id="vtBatchWrap" style="display:none;">
+            <div class="batch-title">Pro Batch Queue</div>
+            <ul class="batch-list" id="vtBatchList"></ul>
+          </div>
+
           <div class="output-box" id="vtOutputBox">
-            <div class="file-meta" id="vtOutputMeta" style="margin-top:0; margin-bottom:10px; color:#a7f3d0;"></div>
+            <div class="file-meta" id="vtOutputMeta" style="margin-top:0; margin-bottom:8px; color:#a7f3d0;"></div>
+            <div class="savings-badge ok" id="vtOutputSavings"></div>
+            <div class="output-preview" id="vtOutputPreview"></div>
             <a class="btn btn-primary" id="vtDownloadBtn" download>Download Processed File</a>
+            <div class="batch-downloads" id="vtBatchDownloads"></div>
           </div>
         </div>
 
@@ -71,40 +87,114 @@
           <div class="field" data-panel="compress">
             <label for="vtTargetMb">Target File Size (MB)</label>
             <div class="preset-row">
-              <button class="preset-chip" type="button" data-mb="8">8 MB (Discord)</button>
               <button class="preset-chip" type="button" data-mb="10">10 MB (GitHub)</button>
+              <button class="preset-chip" type="button" data-mb="8">8 MB (Discord)</button>
               <button class="preset-chip" type="button" data-mb="25">25 MB (Email)</button>
             </div>
-            <input id="vtTargetMb" type="number" min="1" max="500" step="1" value="10">
+            <input id="vtTargetMb" type="number" min="0.5" max="500" step="0.5" value="10">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtMaxHeight">Max Resolution</label>
+                <select id="vtMaxHeight">
+                  <option value="720" selected>720p (Free Max)</option>
+                  <option value="480">480p (Compact)</option>
+                  <option value="360">360p (Long Clips)</option>
+                  <option value="1080" data-pro-option>1080p HD (Pro)</option>
+                  <option value="2160" data-pro-option>4K UHD (Pro)</option>
+                  <option value="0" data-pro-option>Original Size (Pro)</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <label class="checkbox-row" for="vtIncludeAudio">
+                  <input id="vtIncludeAudio" type="checkbox" checked>
+                  Include audio
+                </label>
+                <label class="checkbox-row" for="vtTwoPass">
+                  <input id="vtTwoPass" type="checkbox">
+                  2-Pass Exact MB <span class="pro-tag">PRO</span>
+                </label>
+              </div>
+            </div>
           </div>
 
-          <div class="field two-col" data-panel="trim" style="display:none;">
-            <div class="field">
-              <label for="vtTrimStart">Start (sec)</label>
-              <input id="vtTrimStart" type="number" min="0" step="0.1" value="0">
+          <div class="field" data-panel="trim" style="display:none;">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtTrimStart">Start (sec)</label>
+                <input id="vtTrimStart" type="number" min="0" step="0.1" value="0">
+              </div>
+              <div class="field">
+                <label for="vtTrimEnd">End (sec)</label>
+                <input id="vtTrimEnd" type="number" min="0.2" step="0.1" value="3">
+              </div>
             </div>
-            <div class="field">
-              <label for="vtTrimEnd">End (sec)</label>
-              <input id="vtTrimEnd" type="number" min="0.2" step="0.1" value="3">
+            <div class="trim-actions">
+              <button class="btn btn-sm" type="button" id="vtSetStartBtn">Set Start from Playhead</button>
+              <button class="btn btn-sm" type="button" id="vtSetEndBtn">Set End from Playhead</button>
             </div>
+            <label class="checkbox-row" for="vtTrimReencode">
+              <input id="vtTrimReencode" type="checkbox">
+              Frame-accurate MP4 re-encode (slower than stream copy)
+            </label>
           </div>
 
-          <div class="field two-col" data-panel="gif" style="display:none;">
+          <div class="field two-col" data-panel="convert" style="display:none;">
             <div class="field">
-              <label for="vtGifFps">Frame Rate</label>
-              <select id="vtGifFps">
-                <option value="10">10 fps (Smallest)</option>
-                <option value="12" selected>12 fps (Balanced)</option>
-                <option value="15">15 fps (Smooth)</option>
+              <label for="vtConvertFormat">Output Format</label>
+              <select id="vtConvertFormat">
+                <option value="mp4" selected>MP4 (H.264 + AAC)</option>
+                <option value="webm">WebM (VP8 + Vorbis)</option>
               </select>
             </div>
             <div class="field">
-              <label for="vtGifWidth">Width (px)</label>
-              <select id="vtGifWidth">
-                <option value="480" selected>480 px</option>
-                <option value="640">640 px</option>
-                <option value="720">720 px</option>
+              <label for="vtConvertQuality">Quality Preset</label>
+              <select id="vtConvertQuality">
+                <option value="balanced" selected>Balanced (Recommended)</option>
+                <option value="high">High Clarity</option>
+                <option value="small">Compact File</option>
               </select>
+            </div>
+          </div>
+
+          <div class="field" data-panel="gif" style="display:none;">
+            <div class="two-col">
+              <div class="field">
+                <label for="vtGifFps">Frame Rate</label>
+                <select id="vtGifFps">
+                  <option value="10">10 fps (Smallest)</option>
+                  <option value="12" selected>12 fps (Balanced)</option>
+                  <option value="15">15 fps (Smooth)</option>
+                  <option value="20" data-pro-option>20 fps (Pro)</option>
+                  <option value="24" data-pro-option>24 fps (Pro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vtGifWidth">Width (px)</label>
+                <select id="vtGifWidth">
+                  <option value="480" selected>480 px</option>
+                  <option value="640">640 px</option>
+                  <option value="720">720 px</option>
+                  <option value="960" data-pro-option>960 px HD (Pro)</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="vtGifDither">Dithering <span class="pro-tag">PRO</span></label>
+                <select id="vtGifDither">
+                  <option value="bayer" selected>Bayer (Free Default)</option>
+                  <option value="sierra2_4a" data-pro-option>Sierra2_4a (Pro)</option>
+                  <option value="floyd_steinberg" data-pro-option>Floyd-Steinberg (Pro)</option>
+                  <option value="none" data-pro-option>Sharp UI / None (Pro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vtGifPaletteMode">Palette Mode <span class="pro-tag">PRO</span></label>
+                <select id="vtGifPaletteMode">
+                  <option value="diff" selected>Diff Motion (Free)</option>
+                  <option value="full" data-pro-option>Full Frame (Pro)</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -112,13 +202,15 @@
             <label for="vtAudioMode">Audio Action</label>
             <select id="vtAudioMode">
               <option value="mute" selected>Remove Audio Track (Instant Stream Copy)</option>
-              <option value="mp3">Extract Audio as MP3</option>
+              <option value="mp3">Extract Audio as MP3 (VBR)</option>
             </select>
           </div>
 
           <div class="estimate-box" id="vtEstimateBox">
             Load a video or click 'Load 3s Sample Video' to preview bitrate &amp; size estimates.
           </div>
+
+          <div class="pro-hint" id="vtProHint" role="status"></div>
 
           <div class="progress-wrap" id="vtProgressWrap">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="vtProgressFill"></div></div>
@@ -131,10 +223,116 @@
       </div>
     </section>
 
-    <section class="seo-section" aria-label="Features and FAQ">
-      <article class="info-card"><h2>Lanczos Scaling & FPS Control</h2><p>Choose 10–15 fps and 480px or 720px width to keep README GIFs crisp and fast-loading.</p></article>
-<article class="info-card"><h2>Ideal for Internal Docs</h2><p>Recordings of unreleased features stay on your machine instead of being uploaded to random web converters.</p></article>
-<article class="info-card"><h2>Instant Preview & Download</h2><p>Verify the exported GIF size and download in one click.</p></article>
+    <section class="seo-section" aria-label="Core Benefits">
+      <article class="info-card"><h2>Real Two-Stage Palette Optimization (No Grainy Defaults)</h2><p>Naive FFmpeg GIF exports use a generic 256-color palette that leaves gradients banded and UI text fuzzy. VidTrim executes Lanczos scaling followed by split + palettegen + paletteuse inside one local filtergraph for crisp UI demos.</p></article>
+      <article class="info-card"><h2>Tuned FPS &amp; Width Presets for README Speed</h2><p>Pick 10–15 fps and 480–720 px width on the free tier to keep GitHub README and Notion changelog GIFs lightweight—or unlock 20–24 fps, 960 px width, and Sierra/Floyd-Steinberg dithering with Pro.</p></article>
+      <article class="info-card"><h2>Zero Exposure for Unreleased Features</h2><p>Recording internal dashboards or upcoming product launches? Generate your documentation GIFs entirely inside your browser without uploading screenshots or clips to third-party servers.</p></article>
+    </section>
+
+    <section class="guide-section" aria-label="GIF Frame Rate, Width &amp; Dither Tradeoffs">
+      <h2>GIF Frame Rate, Width &amp; Dither Tradeoffs</h2>
+      <p class="guide-intro">Balance crisp developer documentation readability against fast page-load byte weight.</p>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Preset Choice</th><th>Recommended Width</th><th>Recommended FPS</th><th>Best Use Case</th></tr></thead>
+          <tbody>
+            <tr><td>GitHub README Demo</td><td>480–640 px</td><td>12 fps</td><td>Crisp UI cursor movement with compact file size</td></tr>
+            <tr><td>Bug Report Loop</td><td>480 px</td><td>10 fps</td><td>Smallest weight for Slack, Linear, or Jira comments</td></tr>
+            <tr><td>Product Changelog Card</td><td>720 px</td><td>15 fps</td><td>Sharp retina-style UI preview without heavy bloat</td></tr>
+            <tr><td>Pro Smooth Showcase</td><td>960 px (Pro)</td><td>20–24 fps (Pro)</td><td>High-frame animation with Sierra2_4a dithering</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">Step 1</span>
+          <h3>Load or Trim Your Clip</h3>
+          <p>Drop your screen recording—if it's over 10 seconds, trim to the key loop first in Trim mode for tiny GIF sizes.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 2</span>
+          <h3>Set Width, FPS &amp; Palette</h3>
+          <p>Pick 10–15 fps and 480–720 px width (Pro unlocks 20–24 fps, 960 px, and custom dithering modes).</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Step 3</span>
+          <h3>Inspect Live GIF Preview</h3>
+          <p>Preview the animated GIF loop directly in the output panel and download in one click.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section faq-section" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why does VidTrim use stats_mode=diff on GIFs by default?</summary>
+          <p>Screen recordings keep most of the UI static while only small regions animate. Diff palette mode prioritizes colors changing between frames, keeping buttons and text super crisp.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I keep a GIF under 5 MB for documentation?</summary>
+          <p>Keep clips to 4–8 seconds, select 480 px width and 10–12 fps. Longer clips are usually much smaller and smoother as a muted MP4 instead.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I convert a WebM screen capture straight to GIF?</summary>
+          <p>Yes—drop any .webm, .mov, or .mp4 directly into Video → GIF mode.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does the exported GIF loop automatically?</summary>
+          <p>Yes, every VidTrim GIF passes -loop 0 so it loops continuously in browsers, GitHub READMEs, and Notion.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guide-section tools-hub" aria-label="All Zero-Upload Browser Tools">
+      <h2>All Zero-Upload Browser Tools</h2>
+      <p class="guide-intro">Switch directly to the preset or converter matching your target platform—every tool runs 100% client-side with zero uploads.</p>
+      <div class="tools-grid">
+        <a class="tool-link-card" href="../">
+          <strong>Video Studio Home</strong>
+          <span>Compress, trim, convert &amp; mute locally</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-to-10mb/">
+          <strong>Compress to 10MB</strong>
+          <span>Hit GitHub PR &amp; issue 10MB ceilings</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-for-discord/">
+          <strong>Compress for Discord</strong>
+          <span>Fit 8MB &amp; 10MB Nitro-free upload limits</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-for-email/">
+          <strong>Compress for Email</strong>
+          <span>Stay safely under 25MB Gmail &amp; 20MB Outlook caps</span>
+        </a>
+        <a class="tool-link-card" href="../compress-video-for-whatsapp/">
+          <strong>Compress for WhatsApp</strong>
+          <span>Hit WhatsApp's 16MB native video ceiling</span>
+        </a>
+        <a class="tool-link-card" href="../trim-mp4-in-browser/">
+          <strong>Trim MP4</strong>
+          <span>Cut start/end clips with instant stream copy</span>
+        </a>
+        <a class="tool-link-card" href="../mov-to-mp4-in-browser/">
+          <strong>MOV to MP4</strong>
+          <span>Convert Apple MOV recordings to universal MP4</span>
+        </a>
+        <a class="tool-link-card" href="../webm-to-mp4-in-browser/">
+          <strong>WebM to MP4</strong>
+          <span>Convert Chrome/Loom WebM recordings to MP4</span>
+        </a>
+        <a class="tool-link-card current" href="../video-to-gif/">
+          <strong>Video to GIF</strong>
+          <span>Two-stage palettegen + Lanczos GIFs for docs</span>
+        </a>
+        <a class="tool-link-card" href="../remove-audio-from-video/">
+          <strong>Mute Video</strong>
+          <span>Strip audio losslessly with instant stream copy</span>
+        </a>
+        <a class="tool-link-card" href="../extract-audio-from-video/">
+          <strong>Extract MP3</strong>
+          <span>Extract crisp VBR MP3 audio locally</span>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -142,6 +340,8 @@
     <div class="container footer-row">
       <span>VidTrim WASM · 100% Client-Side FFmpeg.wasm · Zero Server Uploads</span>
       <span>
+        <a href="../compress-video-for-discord/">Discord 8MB</a> ·
+        <a href="../compress-video-for-email/">Email 20MB</a> ·
         <a href="../privacy/">Privacy</a> ·
         <a href="../terms/">Terms</a>
       </span>
@@ -153,21 +353,34 @@
       <h2 id="vtProTitle">VidTrim WASM Pro — $15 One-Time</h2>
       <p>Upgrade once for local power workflows with zero recurring subscription:</p>
       <ul>
-        <li>4K / 60fps local exports (free tier supports up to 720p)</li>
-        <li>Multi-file batch processing queue</li>
-        <li>Two-pass exact-MB bitrate targeting</li>
-        <li>Custom GIF palette &amp; dithering presets</li>
+        <li>1080p, 4K &amp; Original-resolution exports (Free supports up to 720p)</li>
+        <li>Multi-file sequential batch processing queue</li>
+        <li>Two-pass exact-MB bitrate targeting for tight ceilings</li>
+        <li>High-FPS (20–24 fps), 960px &amp; Sierra/Floyd-Steinberg GIF dithering</li>
       </ul>
+      <div class="pro-active-banner" id="vtProActiveBanner"></div>
       <div class="modal-note" id="vtProNote">
         Live checkout is pending owner payment-rail activation. All free 720p single-file tools work immediately with zero signup.
       </div>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <a class="btn btn-primary" id="vtProCheckoutBtn" href="#" target="_blank" rel="noopener" style="display:none;">Get Pro Pass ($15 One-Time)</a>
+        <button class="btn" type="button" id="vtProDeactivateBtn" style="display:none;">Remove Key</button>
+      </div>
+      <form class="key-form" id="vtProKeyForm">
+        <label for="vtProKeyInput">Already purchased? Enter your Pro Pass key (saved locally in this browser):</label>
+        <div class="key-input-row">
+          <input id="vtProKeyInput" type="text" placeholder="VTP1-XXXX-XXXX-CCCC" autocomplete="off" spellcheck="false">
+          <button class="btn" type="submit">Activate</button>
+        </div>
+        <div class="key-feedback" id="vtProKeyFeedback" aria-live="polite"></div>
+      </form>
       <div class="btn-row" style="justify-content:flex-end;">
-        <a class="btn btn-primary" id="vtProCheckoutBtn" href="#" target="_blank" rel="noopener" style="display:none;">Continue to Checkout ($15)</a>
         <button class="btn" type="button" id="vtCloseProBtn">Close</button>
       </div>
     </div>
   </div>
 
+  <script src="../core.js"></script>
   <script src="../app.js"></script>
 </body>
 </html>

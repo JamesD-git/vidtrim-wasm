@@ -36,6 +36,6 @@
 
 | Period | Primary Opportunity | Target Revenue (`>= 3%` MoM) | Actual Gross Revenue ($) | MoM Growth (%) | Net Profit ($) | Reinvested (99%) | Dividend (1%) | Status |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `2026-12` (M0) | VidTrim WASM | First Dollar (`$1.00+`) | $0.00 | N/A | $0.00 | $0.00 | $0.00 | Paused (Banked) |
+| `2026-12` (M0) | VidTrim WASM | First Dollar (`$1.00+`) | $0.00 | N/A | $0.00 | $0.00 | $0.00 | Stage 1 — Active (Pre-Revenue) |
 | `2027-01` (M1) | VidTrim WASM | Prior × 1.03 | — | — | — | — | — | Planned |
 | `2027-02` (M2) | VidTrim WASM | Prior × 1.03 | — | — | — | — | — | Planned |
