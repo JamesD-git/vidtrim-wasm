@@ -227,7 +227,7 @@ test("real FFmpeg CLI validates generated compress & GIF filtergraphs if ffmpeg 
 test("Technical SEO, asset integrity, internal links, and Charter compliance audit", () => {
   assert.equal(
     Core.PRO_CHECKOUT_URL,
-    "https://buy.stripe.com/8x25kC5YHemrgNLfIA9Zm1F",
+    "https://buy.stripe.com/fZu9ASaeX0vBapn8g89Zm1I",
     "Must preserve owner-approved Stripe Payment Link"
   );
 

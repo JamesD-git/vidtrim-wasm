@@ -3,7 +3,7 @@
   "use strict";
 
   // Owner-approved Stripe Payment Link (shared from AutoBidness A / ClipLocal).
-  const PRO_CHECKOUT_URL = "https://buy.stripe.com/8x25kC5YHemrgNLfIA9Zm1F";
+  const PRO_CHECKOUT_URL = "https://buy.stripe.com/fZu9ASaeX0vBapn8g89Zm1I";
   const SITE_BASE_URL = "https://jamesd-git.github.io/vidtrim-wasm/";
   const SAFE_KBITS_PER_MB = 7600;
   const PRO_KEY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
