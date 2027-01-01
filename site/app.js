@@ -98,6 +98,8 @@
   const proModal = document.getElementById("vtProModal");
   const closeProBtn = document.getElementById("vtCloseProBtn");
   const proCheckoutBtn = document.getElementById("vtProCheckoutBtn");
+  const proCheckoutHint = document.getElementById("vtProCheckoutHint");
+  const proCopyKeyBtn = document.getElementById("vtProCopyKeyBtn");
   const proNote = document.getElementById("vtProNote");
   const proActiveBanner = document.getElementById("vtProActiveBanner");
   const proKeyForm = document.getElementById("vtProKeyForm");
@@ -151,8 +153,14 @@
         proActiveBanner.textContent = "Pro Pass Active (" + activeProKey + ") — 4K/Original exports, 2-pass exact-MB targeting, batch queue & custom GIF dithering unlocked.";
       }
     }
+    if (proCopyKeyBtn) {
+      proCopyKeyBtn.style.display = isProActive ? "inline-flex" : "none";
+    }
     if (proDeactivateBtn) {
       proDeactivateBtn.style.display = isProActive ? "inline-flex" : "none";
+    }
+    if (proCheckoutHint) {
+      proCheckoutHint.style.display = !isProActive && PRO_CHECKOUT_URL ? "block" : "none";
     }
 
     // Unlock / mark Pro controls visually
@@ -167,19 +175,31 @@
   }
 
   function initProState() {
+    let unlockedFromUrl = false;
     try {
       const params = new URLSearchParams(window.location.search);
-      const urlKey = params.get("pro");
+      let urlKey = params.get("pro");
+      let fromHash = false;
+      if (!urlKey && window.location.hash) {
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        urlKey = hashParams.get("pro");
+        fromHash = Boolean(urlKey);
+      }
       if (urlKey) {
         const res = Core.validateProKey(urlKey);
         if (res.valid) {
           isProActive = true;
           activeProKey = res.normalized;
+          unlockedFromUrl = true;
           try { localStorage.setItem(PRO_STORAGE_KEY, res.normalized); } catch (_) {}
-          params.delete("pro");
-          const cleanQuery = params.toString();
-          const nextUrl = window.location.pathname + (cleanQuery ? "?" + cleanQuery : "") + window.location.hash;
-          window.history.replaceState({}, "", nextUrl);
+          if (fromHash) {
+            window.history.replaceState({}, "", window.location.pathname + window.location.search);
+          } else {
+            params.delete("pro");
+            const cleanQuery = params.toString();
+            const nextUrl = window.location.pathname + (cleanQuery ? "?" + cleanQuery : "") + window.location.hash;
+            window.history.replaceState({}, "", nextUrl);
+          }
         }
       }
       if (!isProActive) {
@@ -196,6 +216,13 @@
       }
     } catch (_) {}
     syncProUI();
+    if (unlockedFromUrl) {
+      openProModal();
+      if (proKeyFeedback) {
+        proKeyFeedback.textContent = "Payment confirmed — your VidTrim Pro Pass (" + activeProKey + ") is active in this browser! Copy your key above to save a backup.";
+        proKeyFeedback.className = "key-feedback ok";
+      }
+    }
   }
 
   function enforceFreeSelectionOrHint(control, isProChoice, label) {
@@ -849,6 +876,29 @@
       } else if (proKeyFeedback) {
         proKeyFeedback.textContent = res.reason;
         proKeyFeedback.className = "key-feedback err";
+      }
+    });
+  }
+
+  if (proCopyKeyBtn) {
+    proCopyKeyBtn.addEventListener("click", async () => {
+      if (!activeProKey) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(activeProKey);
+          if (proKeyFeedback) {
+            proKeyFeedback.textContent = "Copied backup key (" + activeProKey + ") to clipboard.";
+            proKeyFeedback.className = "key-feedback ok";
+          }
+        } else if (proKeyInput) {
+          proKeyInput.value = activeProKey;
+          proKeyInput.select();
+        }
+      } catch (_) {
+        if (proKeyInput) {
+          proKeyInput.value = activeProKey;
+          proKeyInput.select();
+        }
       }
     });
   }

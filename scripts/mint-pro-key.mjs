@@ -19,7 +19,13 @@ function mintOne() {
 
 for (let i = 0; i < count; i += 1) {
   const key = mintOne();
+  const url = `${SITE_BASE_URL}?pro=${key}`;
   console.log(`Key: ${key}`);
-  console.log(`URL: ${SITE_BASE_URL}?pro=${key}`);
+  console.log(`URL: ${url}`);
+  if (count === 1) {
+    console.log("");
+    console.log("Stripe After-Payment Custom Confirmation Message:");
+    console.log(`Thanks for upgrading to VidTrim WASM Pro! Click to activate instantly: ${url} — or paste backup key ${key} in the Pro ($15) modal.`);
+  }
   if (i < count - 1) console.log("---");
 }

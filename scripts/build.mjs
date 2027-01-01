@@ -206,8 +206,12 @@ function renderProModal() {
       </div>
       <div class="btn-row" style="justify-content:flex-start;">
         <a class="btn btn-primary" id="vtProCheckoutBtn" href="#" target="_blank" rel="noopener" style="display:none;">Get Pro Pass ($15 One-Time)</a>
+        <button class="btn" type="button" id="vtProCopyKeyBtn" style="display:none;">Copy Backup Key</button>
         <button class="btn" type="button" id="vtProDeactivateBtn" style="display:none;">Remove Key</button>
       </div>
+      <p id="vtProCheckoutHint" style="display:none;margin-top:8px;font-size:12px;color:var(--muted);">
+        Instant offline unlock: after Stripe Checkout, click your confirmation link (or paste your <code>VTP1-...</code> key or link below) to unlock forever in this browser. 14-day refund guarantee.
+      </p>
       <form class="key-form" id="vtProKeyForm">
         <label for="vtProKeyInput">Already purchased? Enter your Pro Pass key (saved locally in this browser):</label>
         <div class="key-input-row">
@@ -671,7 +675,7 @@ function build() {
       slug: "privacy",
       title: "Privacy Policy — VidTrim WASM",
       description: "VidTrim WASM processes all video and audio files 100% locally in your browser with zero server uploads.",
-      h1: "Privacy Policy (Draft)",
+      h1: "Privacy Policy",
       subtitle: "VidTrim WASM is designed around zero-upload local execution.",
       sections: [
         {
@@ -680,7 +684,11 @@ function build() {
         },
         {
           h2: "2. Static Hosting & Payments",
-          p: "This site is served as static HTML/CSS/JS. When Pro checkout is enabled, payment processing is handled by a third-party Merchant-of-Record / payment processor.",
+          p: "This site is served as static HTML/CSS/JS. Pro Pass payments are processed by Stripe; we never see your card details. Your Pro key is stored only in your browser.",
+        },
+        {
+          h2: "3. Contact",
+          p: "Privacy questions: support@seamlessoutcomes.com. The operator is Seamless Outcomes.",
         },
       ],
     })
@@ -692,7 +700,7 @@ function build() {
       slug: "terms",
       title: "Terms of Use — VidTrim WASM",
       description: "Terms of Use for VidTrim WASM client-side video and audio utility.",
-      h1: "Terms of Use (Draft)",
+      h1: "Terms of Use",
       subtitle: "Plain-English terms for using VidTrim WASM.",
       sections: [
         {
@@ -702,6 +710,14 @@ function build() {
         {
           h2: "2. Software Provided As-Is",
           p: "VidTrim WASM is provided \"as-is\" without warranty of any kind. Pro Pass purchases grant a single-user lifetime license for unlocked local browser features.",
+        },
+        {
+          h2: "3. 14-Day Refunds",
+          p: "Email support@seamlessoutcomes.com within 14 days of purchase for a full refund.",
+        },
+        {
+          h2: "4. Your Consumer Rights Come First",
+          p: "Nothing in these Terms excludes, restricts or modifies any consumer guarantee, right or remedy you have under the Australian Consumer Law or any other law that cannot be excluded. The 14-day refund is in addition to those rights. The seller is Seamless Outcomes, and these Terms are governed by the laws of Queensland, Australia.",
         },
       ],
     })

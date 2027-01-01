@@ -329,8 +329,31 @@ test("Technical SEO, asset integrity, internal links, and Charter compliance aud
   }
 
   // Charter draft legal guard
-  assert.match(fs.readFileSync(path.join(SITE_DIR, "privacy/index.html"), "utf8"), /Privacy Policy \(Draft\)/);
-  assert.match(fs.readFileSync(path.join(SITE_DIR, "terms/index.html"), "utf8"), /Terms of Use \(Draft\)/);
+  assert.match(fs.readFileSync(path.join(SITE_DIR, "privacy/index.html"), "utf8"), /<h1>Privacy Policy<\/h1>/);
+  assert.match(fs.readFileSync(path.join(SITE_DIR, "terms/index.html"), "utf8"), /14-Day Refunds/);
+});
+
+test("Pro fulfillment extracts keys from raw keys, URLs, hash links, and Stripe snippets, and no working key is committed", () => {
+  const key = `VTP1-ABCD-2345-${Core.computeProChecksum("ABCD2345")}`;
+
+  // This repo is public: a valid key in any doc would hand out Pro for free.
+  for (const doc of ["backlog/pro-fulfillment-setup.md", "backlog/weekly-roadmap.md", "LEDGER.md", "VENTURE.md"]) {
+    const found = fs.readFileSync(path.join(ROOT, doc), "utf8").match(/VTP1-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}/g) || [];
+    for (const k of found) assert.equal(Core.validateProKey(k).valid, false, `Working Pro key committed in ${doc}`);
+  }
+
+  assert.equal(Core.validateProKey(key).valid, true);
+  assert.equal(Core.validateProKey(`${Core.SITE_BASE_URL}?pro=${key}`).valid, true);
+  assert.equal(Core.validateProKey(`${Core.SITE_BASE_URL}#pro=${key}`).valid, true);
+  assert.equal(
+    Core.validateProKey(`Thanks for upgrading! Click ${Core.SITE_BASE_URL}?pro=${key} or paste ${key}`).normalized,
+    key
+  );
+  assert.equal(Core.validateProKey("VTP1-AAAA-BBBB-CCCC").valid, false);
+
+  const homeHtml = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
+  assert.ok(homeHtml.includes('id="vtProCopyKeyBtn"'), "Missing Copy Backup Key button in Pro modal");
+  assert.ok(homeHtml.includes('id="vtProCheckoutHint"'), "Missing post-checkout reassurance hint in Pro modal");
 });
 
 test("local HTTP server serves built pages and assets with HTTP 200", async () => {

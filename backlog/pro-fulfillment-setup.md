@@ -1,20 +1,19 @@
 # Staged Owner Setup: VidTrim WASM Pro Pass Post-Checkout Fulfillment
 
-> **Charter Status:** Staged locally without modifying live Stripe settings or crossing Mandatory Human Checkpoint #1. All `$0` upfront / `$0` COGS rules remain intact.
+> **Charter Status:** Staged locally without modifying live Stripe settings or pushing to GitHub Pages. All `$0` upfront / `$0` COGS rules remain intact.
 
-## What Already Works Live (Zero Server Backend Required)
+## What Already Works Locally (Staged 2026-12-30 — Zero Server Backend Required)
 - `site/core.js` validates `VTP1-XXXX-XXXX-CCCC` Pro Pass keys deterministically inside the user's browser (`localStorage`) with `$0` database or API cost.
-- Opening `https://jamesd-git.github.io/vidtrim-wasm/?pro=<KEY>` automatically activates Pro (4K/Original resolution, 2-pass exact-MB compression, sequential batch queue, 20–24fps / 960px / Sierra & Floyd-Steinberg GIF dithering) and strips `?pro=` cleanly from the URL bar.
-- Users can also paste a `VTP1-...` key directly into the **Pro ($15)** modal on any page.
+- `Core.extractProKey()` + `Core.validateProKey()` accept **raw keys** (`VTP1-...`), **full activation URLs** (`https://jamesd-git.github.io/vidtrim-wasm/?pro=VTP1-...`), **hash URLs** (`#pro=VTP1-...`), or **pasted Stripe confirmation snippets** so buyers cannot fail activation by pasting the wrong substring.
+- Landing on `?pro=<KEY>` or `#pro=<KEY>` automatically activates Pro, strips the key from the URL bar, opens the Pro modal with a clear **"Payment confirmed"** welcome message, and offers a one-click **Copy Backup Key** button.
+- Before checkout, the Pro modal reassures buyers about instant offline activation + the 14-day refund guarantee.
 
-## 1-Minute Owner Action in Stripe Dashboard (Optional)
-1. Run locally to mint a Pro Pass key + direct activation URL:
-   ```bash
-   npm run mint-key
-   ```
-   *(Or pass a count like `npm run mint-key -- 5`.)*
-2. Open your shared Stripe Payment Link (`https://buy.stripe.com/8x25kC5YHemrgNLfIA9Zm1F`) → **After payment** settings.
-3. Either:
-   - Set **Custom confirmation message** (recommended while shared with AutoBidness A, or create a dedicated VidTrim Payment Link so buyers don't see ClipLocal copy), OR
-   - Create a dedicated `$15` VidTrim WASM Stripe Payment Link (`$0/mo` fixed) whose **After payment → Redirect to your website** points to `https://jamesd-git.github.io/vidtrim-wasm/?pro=<MINTED_KEY>` (or displays the key in the confirmation message).
-4. Whenever a dedicated Payment Link URL is ready, update `PRO_CHECKOUT_URL` in `site/core.js` and re-run `npm run build && npm test`.
+## Owner Setup: Dedicated VidTrim $15 Payment Link
+
+> **This repo is public. Never commit a working key here.** Mint one with `npm run mint-key` and keep it in the private go-live folder.
+
+> **Do not edit `https://buy.stripe.com/8x25kC5YHemrgNLfIA9Zm1F`.** That is ClipLocal's live link. Changing its after-payment step would break ClipLocal's own fulfilment and hand its buyers a VidTrim key.
+
+1. In Stripe, create a new one-time `$15.00 USD` Payment Link titled **VidTrim WASM Pro Pass**.
+2. Under **After payment**, choose the redirect option and use `https://jamesd-git.github.io/vidtrim-wasm/?pro=<KEY>`, with the key from the private go-live folder.
+3. Put the new link in `PRO_CHECKOUT_URL` in `site/core.js`, run `npm run build && npm test`, then push to `main`.

@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
 
-  // Owner-approved Stripe Payment Link (shared from AutoBidness A / ClipLocal).
+  // VidTrim's own Stripe Payment Link (VidTrim WASM Pro Pass, $15).
   const PRO_CHECKOUT_URL = "https://buy.stripe.com/fZu9ASaeX0vBapn8g89Zm1I";
   const SITE_BASE_URL = "https://jamesd-git.github.io/vidtrim-wasm/";
   const SAFE_KBITS_PER_MB = 7600;
@@ -81,11 +81,22 @@
     return chars.join("");
   }
 
+  function extractProKey(rawInput) {
+    if (!rawInput || typeof rawInput !== "string") return "";
+    const upper = rawInput.toUpperCase();
+    const match = upper.match(/VTP1[\s-]*([A-Z0-9]{4})[\s-]*([A-Z0-9]{4})[\s-]*([A-Z0-9]{4})/);
+    if (match) {
+      return "VTP1-" + match[1] + "-" + match[2] + "-" + match[3];
+    }
+    return rawInput.trim();
+  }
+
   function validateProKey(rawKey) {
     if (!rawKey || typeof rawKey !== "string") {
       return { valid: false, normalized: "", reason: "Enter a license key." };
     }
-    const stripped = rawKey.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const candidate = extractProKey(rawKey);
+    const stripped = candidate.toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (stripped.length !== 16 || !stripped.startsWith("VTP1")) {
       return {
         valid: false,
@@ -528,6 +539,7 @@
     getExtension,
     getMimeForExt,
     computeProChecksum,
+    extractProKey,
     validateProKey,
     buildScaleFilter,
     calculateCompressionPlan,
